@@ -26,6 +26,9 @@ feedback from colleagues.
   listed in `nuxt.config.ts`.
 - **Checks on the built site.** `check:site` verifies that every route exists
   and every internal link and asset resolves under the base path.
+- **Browser smoke tests.** Playwright runs against the built site: every page
+  renders without console errors or axe violations, the mobile menu works and
+  the CV downloads.
 - **Quality budgets.** Lighthouse CI audits every page on each pull request and
   fails below performance 85, accessibility 95, best practices 95 or SEO 95
   (see [`lighthouserc.json`](lighthouserc.json)).
@@ -47,20 +50,23 @@ npm run dev          # http://localhost:3000
 | `npm run format:check` | Check formatting, as in CI                     |
 | `npm run generate`     | Generate the static site into `.output/public` |
 | `npm run check:site`   | Check routes, links and assets of the output   |
+| `npm run test:e2e`     | Browser smoke tests on the output (Playwright) |
 | `npm run lighthouse`   | Build and audit every page (needs Chrome)      |
 
-To reproduce the production build:
+To reproduce the production build and its checks:
 
 ```bash
 NUXT_APP_BASE_URL=/work-portfolio/ npm run generate
 NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site
+npx playwright install chromium   # once, and after upgrading Playwright
+npm run test:e2e                  # serves the output on port 4327
 ```
 
 ## Deployment
 
 The [Pages workflow](.github/workflows/pages.yml) runs lint, format check,
-generate and the site check on pull requests, and publishes `.output/public`
-when changes reach `master`.
+generate, the site check and the browser tests on pull requests, and publishes
+`.output/public` when changes reach `master` and those checks pass.
 
 ## Structure
 
@@ -73,6 +79,7 @@ data/         Static content
 types/        Shared TypeScript types
 assets/css/   Palette, typography and page styles
 public/       Images, CV, robots.txt, sitemap.xml
+e2e/          Playwright browser smoke tests
 ```
 
 ## Credits and licence

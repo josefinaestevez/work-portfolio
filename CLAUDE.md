@@ -20,11 +20,13 @@ npm run format         # Prettier (write)
 npm run format:check   # Prettier (check, as in CI)
 NUXT_APP_BASE_URL=/work-portfolio/ npm run generate     # same output as the Pages workflow
 NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site   # routes, internal links and assets in .output/public
+npx playwright install chromium   # once, and after upgrading Playwright
+npm run test:e2e       # browser smoke tests on .output/public (generate with the base URL first); serves on port 4327
 npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Node 22.19+ and Chrome)
 ```
 
-- Test: no unit or browser tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL.
-- CI: `pages.yml` runs lint, `format:check`, `generate` and `check:site` on every PR to `master`, and deploys on push. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
+- Test: no unit tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL. Playwright smoke tests (`e2e/`, desktop and mobile Chromium) run against the same output, served by `scripts/serve-site.mjs`: pages render without console errors or axe violations, the mobile menu works, the CV downloads. Select elements by role and text, not by CSS class or component.
+- CI: `pages.yml` runs lint, `format:check`, `generate`, `check:site` and `test:e2e` on every PR to `master`, and deploys on push if they pass. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
 
 ## Structure
 
@@ -37,6 +39,7 @@ data/         Static content (feedback.ts)
 types/        Shared TypeScript types
 assets/css/   tailwind.scss (palette, typography) and page styles
 public/       Images, resume PDF, robots.txt, sitemap.xml
+e2e/          Playwright browser smoke tests
 ```
 
 ## Conventions
@@ -45,7 +48,7 @@ public/       Images, resume PDF, robots.txt, sitemap.xml
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: shared palette and typography in `assets/css/tailwind.scss`, semantic classes (`surface-card`, `project-card`) with Tailwind utilities. TODO: confirm whether new styles should go in SCSS classes or inline utilities.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
-- New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off) and to `collect.url` in `lighthouserc.json`.
+- New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off), to `collect.url` in `lighthouserc.json` and to `pages` in `e2e/pages.spec.ts`.
 
 ## Workflow
 
