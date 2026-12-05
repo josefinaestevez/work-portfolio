@@ -216,3 +216,75 @@ Each batch is one commit.
 | 10    | `test: add browser smoke tests`                      | F13                        |
 
 Batch 3 needs the new CV from you. Batch 10 adds a dev dependency (Playwright).
+
+---
+
+# Review of PR #29 (2026-12-05)
+
+Branch `chore/code-review-batches-1-5` @ `882aeb5`, diff against `master`. Applies batches 1–5 of the report above (batch 3 without the CV).
+
+## 1. Snapshot
+
+**Stack:** unchanged. **Size:** 26 files, +230 / −353. The PR removes more than it adds, fixes the layout idiom and improves keyboard use. No blocking problem found; the one I would fix before merging is the new `preview` script. CI passes (build and Lighthouse). Locally: lint, format check, generate and site check pass; the mobile menu, skip link and route announcement were checked in a browser. `preview` was never run.
+
+**What an interviewer would notice:** good: a persistent layout driven by page meta, a skip link with route announcements, and a README that explains decisions. Bad: a documented preview command that breaks on the production build.
+
+## 2. Findings
+
+| ID  | Area    | Finding                                                   | Location                          | Severity | Effort |
+| --- | ------- | --------------------------------------------------------- | --------------------------------- | -------- | ------ |
+| P1  | DX      | `npm run preview` does not work with the production build | `package.json:12`, `README.md:49` | Med      | S      |
+| P2  | UI      | An error on the home page renders without page padding    | `layouts/default.vue:9`           | Low      | S      |
+| P3  | Content | Skill names and lists differ between Skills and About     | `pages/skills.vue:11,19`          | Low      | S      |
+| P4  | UI      | The AI group repeats one placeholder icon three times     | `components/Skills.vue:37`        | Low      | S      |
+
+## 3. Details
+
+### P1. Preview script
+
+For the static preset, `nuxi preview` runs `npx serve public` (see `.output/nitro.json`). `serve` is not a dependency, so it is fetched unpinned, and it serves at `/`. After the README's "production build" command, which sets `NUXT_APP_BASE_URL=/work-portfolio/`, asset URLs would not resolve. This comes from reading the generated config; I did not run it.
+
+Fix: remove the script and its README row (`npm run dev` covers local work), or state that it only suits a build made without `NUXT_APP_BASE_URL`.
+
+### P2. Landing style on the error page
+
+`error.vue` uses the same layout while the route stays on the failed page, so an unexpected error on `/` inherits `landing: true` and loses `inner-page`. The 404 page is not affected.
+
+```vue
+<script setup>
+const error = useError()
+</script>
+
+<main :class="{ 'inner-page': error || !$route.meta.landing }"></main>
+```
+
+`landing` is also untyped; declare it on `PageMeta` as part of F6.
+
+### P3. Naming
+
+`NuxtJS` and `NodeJS` now sit beside `Next.js`, while About writes `Vue.js / Nuxt` and `Node.js`. Use `Nuxt`, `Node.js` and `Vue.js`. About also lists Jest, Vitest and Playwright, which Skills omits.
+
+### P4. AI group
+
+Three cards with the same sparkle look like missing images. Render skills without logos as `.tech-list` chips, which also removes the `SparklesIcon` branch and its styles.
+
+## 4. Quick wins
+
+P1, then P3, P4, P2.
+
+## 5. Strengths
+
+- Layout applied once, with `landing` as page meta.
+- Skip link, focusable `main` and `NuxtRouteAnnouncer`.
+- Dead code and config removed with the generated CSS unchanged.
+- Skills data lost its repeated `alt`, `width` and `height` fields.
+
+## 6. Proposed plan
+
+| Batch | Commit                                       | IDs    |
+| ----- | -------------------------------------------- | ------ |
+| A     | `fix: remove the broken preview script`      | P1     |
+| B     | `fix: tidy the Skills page`                  | P3, P4 |
+| C     | `fix: keep page padding on the error screen` | P2     |
+
+Update: P1 was applied (script removed). The About copy "currently looking for opportunities" stays by choice, which completes #20, and the template credit is confirmed. The CV (#15) is still open.
