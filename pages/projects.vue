@@ -58,7 +58,8 @@ const projects = [
       'Accounting and financial operations',
       'Copywriting',
     ],
-    urlLink: 'https://neptugoods.com/',
+    // The shop is no longer live; Instagram keeps the brand's work visible.
+    instagramLink: 'https://www.instagram.com/neptu.goods/',
   },
 ]
 useHead({
