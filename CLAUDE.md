@@ -38,7 +38,7 @@ public/       Images, resume PDF, robots.txt, sitemap.xml
 
 ## Conventions
 
-- Vue SFCs with `<script setup>`; PascalCase component files; single-word component names are allowed.
+- Vue SFCs: components with logic use `<script setup>`; presentational ones (icons, `Footer.vue`) are template-only. PascalCase file names; single-word component names are allowed.
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: shared palette and typography in `assets/css/tailwind.scss`, semantic classes (`surface-card`, `project-card`) with Tailwind utilities. TODO: confirm whether new styles should go in SCSS classes or inline utilities.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
