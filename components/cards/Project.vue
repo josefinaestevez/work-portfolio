@@ -32,7 +32,7 @@ defineProps({
           :href="projectDetails.urlLink"
           target="_blank"
           rel="noopener noreferrer"
-          :aria-label="`Visit ${projectDetails.title}`"
+          :aria-label="`Visit site: ${projectDetails.title}`"
         >
           Visit site <span aria-hidden="true">↗</span>
         </a>
@@ -52,7 +52,7 @@ defineProps({
           :href="projectDetails.githubLink"
           target="_blank"
           rel="noopener noreferrer"
-          :aria-label="`View ${projectDetails.title} on GitHub`"
+          :aria-label="`View code: ${projectDetails.title} on GitHub`"
         >
           View code <span aria-hidden="true">↗</span>
         </a>

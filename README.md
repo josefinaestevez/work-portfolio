@@ -51,6 +51,21 @@ To generate the same output locally:
 NUXT_APP_BASE_URL=/work-portfolio/ npm run generate
 ```
 
+## Lighthouse
+
+The [Lighthouse workflow](.github/workflows/lighthouse.yml) audits all six
+pages on every pull request and fails it if a score drops below the minimum:
+performance 85, accessibility 95, best practices 95, SEO 95
+(see [`lighthouserc.json`](lighthouserc.json)). The scores appear in the job
+summary, and the full reports are attached as the `lighthouse-reports`
+artifact.
+
+To run it locally (needs Node 22.19+ and Chrome):
+
+```bash
+npm run lighthouse
+```
+
 ## Tools, Resources and References
 
 - [Favicon Generator](https://favicon.io/favicon-generator/)
