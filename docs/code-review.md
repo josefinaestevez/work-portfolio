@@ -287,4 +287,4 @@ P1, then P3, P4, P2.
 | B     | `fix: tidy the Skills page`                  | P3, P4 |
 | C     | `fix: keep page padding on the error screen` | P2     |
 
-Update: P1 was applied (script removed). The About copy "currently looking for opportunities" stays by choice, which completes #20, and the template credit is confirmed. The CV (#15) is still open.
+Update: P1 (script removed) and P2 (error screen padding) were applied. The About copy "currently looking for opportunities" stays by choice, which completes #20, and the template credit is confirmed. The CV (#15) is still open.
