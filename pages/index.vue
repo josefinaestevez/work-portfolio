@@ -79,7 +79,7 @@ definePageMeta({
           <h2 id="work-title">My work</h2>
         </div>
         <NuxtLink class="text-link" to="/projects">
-          Browse personal projects <span aria-hidden="true">↗</span>
+          Browse personal projects <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
       <div class="home-grid">
@@ -125,7 +125,7 @@ definePageMeta({
               to="/about#career-timeline"
               aria-label="Career details for NaNLABS and Machine &amp; Folk"
             >
-              Career details <span aria-hidden="true">↗</span>
+              Career details <span aria-hidden="true">→</span>
             </NuxtLink>
           </div>
         </article>
@@ -166,7 +166,7 @@ definePageMeta({
               to="/about#career-timeline"
               aria-label="Career details for TIDAL"
             >
-              Career details <span aria-hidden="true">↗</span>
+              Career details <span aria-hidden="true">→</span>
             </NuxtLink>
           </div>
         </article>
@@ -191,6 +191,8 @@ definePageMeta({
             <a
               class="text-link"
               href="https://veyra-one.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="Open Veyra live project"
             >
               Live project <span aria-hidden="true">↗</span>
@@ -211,7 +213,7 @@ definePageMeta({
           <h2 id="selected-feedback-title">What colleagues say</h2>
         </div>
         <NuxtLink class="text-link" to="/feedback">
-          All feedback <span aria-hidden="true">↗</span>
+          All feedback <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
       <div class="home-grid">
