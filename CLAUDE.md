@@ -30,10 +30,10 @@ npm run lighthouse     # builds, then audits every page with Lighthouse CI (need
 
 ```
 pages/        Routes: index, about, projects, skills, feedback, contact (all prerendered)
-components/   Section components; cards/ and icons/ subfolders
+components/   PageIntro and section components; cards/ and icons/ subfolders
 layouts/      default.vue: shared navigation and footer
 composables/  usePublicPath (prefixes asset paths with the Pages base URL)
-data/         Static content (feedback.ts)
+data/         Static content (career, feedback, hobbies, projects, skills)
 types/        Shared TypeScript types
 assets/css/   tailwind.scss (palette, typography) and page styles
 public/       Images, resume PDF, robots.txt, sitemap.xml
@@ -44,6 +44,9 @@ public/       Images, resume PDF, robots.txt, sitemap.xml
 - Vue SFCs: components with logic use `<script setup>`; presentational ones (icons, `Footer.vue`) are template-only. PascalCase file names; single-word component names are allowed.
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: shared palette and typography in `assets/css/tailwind.scss`, semantic classes (`surface-card`, `project-card`) with Tailwind utilities. TODO: confirm whether new styles should go in SCSS classes or inline utilities.
+- Content lists live in `data/`, typed from `types/`, without HTML strings or
+  `v-html`.
+- Page headers use the `PageIntro` component.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
 - New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off) and to `collect.url` in `lighthouserc.json`.
 

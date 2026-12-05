@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-  <article class="surface-card career-card">
+  <article :id="careerDetails.id" class="surface-card career-card scroll-mt-6">
     <header class="career-heading">
       <img
         v-if="careerDetails.logo"
@@ -22,8 +22,18 @@ defineProps({
       />
       <div>
         <p class="eyebrow">{{ careerDetails.duration }}</p>
-        <!-- eslint-disable-next-line vue/no-v-html -- static, trusted markup from pages/about.vue -->
-        <h3 class="card-title mt-2" v-html="careerDetails.companyName"></h3>
+        <h3 class="card-title mt-2">
+          <template v-for="(part, index) in careerDetails.company" :key="index">
+            <template v-if="typeof part === 'string'">{{ part }}</template>
+            <a
+              v-else
+              :href="part.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              >{{ part.name }}</a
+            >
+          </template>
+        </h3>
         <p v-if="careerDetails.jobTitle" class="mt-1 font-semibold">
           {{ careerDetails.jobTitle }}
         </p>
@@ -56,7 +66,7 @@ defineProps({
     border-radius: 5px;
   }
 
-  :deep(a) {
+  a {
     color: var(--plum);
     text-decoration: underline;
     text-underline-offset: 0.18em;

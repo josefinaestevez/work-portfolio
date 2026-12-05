@@ -3,7 +3,7 @@ import prettier from 'eslint-config-prettier'
 
 export default createConfigForNuxt().append(prettier, {
   rules: {
-    // Page and section components use single-word names (e.g. Contact, Footer).
+    // Section components use single-word names (e.g. Footer, Profile).
     'vue/multi-word-component-names': 'off',
   },
 })

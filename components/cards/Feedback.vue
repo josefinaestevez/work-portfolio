@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { FeedbackEntry, Author } from '~/types'
 
-defineProps({
+const props = defineProps({
   feedback: {
     type: Object as () => FeedbackEntry,
     required: true,
@@ -9,22 +9,28 @@ defineProps({
   compact: Boolean,
 })
 
-function formatDate(date: Date): string {
+const quote = computed(() =>
+  props.compact && props.feedback.excerpt
+    ? props.feedback.excerpt
+    : props.feedback.feedback
+)
+
+function formatDate(isoDate: string): string {
   const formatter = new Intl.DateTimeFormat('en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
   })
-  return formatter.format(date)
+  return formatter.format(new Date(isoDate))
 }
 
 function formatInitials(author: Author): string {
-  return `${author.firstName.trim()[0]}${author.lastName.trim()[0]}`
+  return `${author.firstName[0]}${author.lastName[0]}`
 }
 
 function formatName(author: Author): string {
-  return `${author.firstName.trim()} ${author.lastName.trim()}`
+  return `${author.firstName} ${author.lastName}`
 }
 </script>
 <template>
@@ -43,22 +49,13 @@ function formatName(author: Author): string {
         <p class="mt-1 text-sm text-[var(--muted)]">
           {{ feedback.author.role }} · {{ feedback.author.company }}
         </p>
-        <time
-          v-if="!compact"
-          class="eyebrow"
-          :datetime="feedback.givenAt.toISOString().slice(0, 10)"
-        >
+        <time v-if="!compact" class="eyebrow" :datetime="feedback.givenAt">
           {{ formatDate(feedback.givenAt) }}
         </time>
       </div>
     </figcaption>
     <blockquote class="whitespace-pre-line text-[var(--muted)]">
-      {{
-        (compact && feedback.excerpt
-          ? feedback.excerpt
-          : feedback.feedback
-        ).trim()
-      }}
+      {{ quote }}
     </blockquote>
   </figure>
 </template>

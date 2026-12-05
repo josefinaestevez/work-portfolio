@@ -66,7 +66,7 @@ when changes reach `master`.
 
 ```
 pages/        Routes
-components/   Section components, cards and icons
+components/   Page intro, section components, cards and icons
 layouts/      Shared navigation and footer
 composables/  usePublicPath
 data/         Static content

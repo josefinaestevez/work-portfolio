@@ -23,16 +23,16 @@ const goHome = () => clearError({ redirect: '/' })
 <template>
   <NuxtLayout name="default">
     <section aria-labelledby="error-title">
-      <header class="page-intro">
-        <p class="eyebrow">
-          {{ notFound ? 'Error 404' : `Error ${error.statusCode || 500}` }}
-        </p>
-        <h1 id="error-title">{{ heading }}</h1>
-        <p v-if="notFound">
-          This page doesn’t exist or has moved. Try one of these instead.
-        </p>
-        <p v-else>Please try again, or head back to the home page.</p>
-      </header>
+      <PageIntro
+        :eyebrow="notFound ? 'Error 404' : `Error ${error.statusCode || 500}`"
+        :title="heading"
+        title-id="error-title"
+        :lead="
+          notFound
+            ? 'This page doesn’t exist or has moved. Try one of these instead.'
+            : 'Please try again, or head back to the home page.'
+        "
+      />
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="button" class="primary-link" @click="goHome">
           Back to home

@@ -122,7 +122,7 @@ definePageMeta({
             </p>
             <NuxtLink
               class="text-link"
-              to="/about#career-timeline"
+              to="/about#nanlabs"
               aria-label="Career details for NaNLABS and Machine &amp; Folk"
             >
               Career details <span aria-hidden="true">→</span>
@@ -163,7 +163,7 @@ definePageMeta({
             </p>
             <NuxtLink
               class="text-link"
-              to="/about#career-timeline"
+              to="/about#tidal"
               aria-label="Career details for TIDAL"
             >
               Career details <span aria-hidden="true">→</span>
@@ -219,7 +219,7 @@ definePageMeta({
       <div class="home-grid">
         <CardsFeedback
           v-for="entry in selectedFeedback"
-          :key="`${entry.author.firstName} ${entry.author.lastName}`"
+          :key="entry.id"
           :feedback="entry"
           compact
         />
