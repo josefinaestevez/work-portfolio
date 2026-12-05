@@ -7,7 +7,7 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 - Nuxt 3 (Vue 3), statically generated.
 - Tailwind CSS (`@nuxtjs/tailwindcss`) plus SCSS in `assets/css/`.
 - Heroicons (`@heroicons/vue`).
-- ESLint (`plugin:nuxt`, `plugin:vue/vue3-recommended`) with Prettier.
+- ESLint 9 (`@nuxt/eslint-config`, flat config in `eslint.config.mjs`) with `eslint-config-prettier`; Prettier runs as its own check.
 - Deployed to GitHub Pages by `.github/workflows/pages.yml` from `master`.
 
 ## Run, test, build
@@ -16,12 +16,14 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 npm install
 npm run dev        # http://localhost:3000
 npm run lint
-npm run format     # Prettier
-NUXT_APP_BASE_URL=/work-portfolio/ npm run generate   # same output as the Pages workflow
+npm run format         # Prettier (write)
+npm run format:check   # Prettier (check, as in CI)
+NUXT_APP_BASE_URL=/work-portfolio/ npm run generate     # same output as the Pages workflow
+NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site   # routes, internal links and assets in .output/public
 ```
 
-- Test: no automated tests are set up.
-- The Pages workflow builds the site on every PR to `master` (the closest thing to CI).
+- Test: no unit or browser tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL.
+- CI: `pages.yml` runs lint, `format:check`, `generate` and `check:site` on every PR to `master`, and deploys on push. `links.yml` checks external links weekly (lychee), without blocking PRs.
 
 ## Structure
 
