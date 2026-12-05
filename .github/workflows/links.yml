@@ -22,14 +22,18 @@ jobs:
       - run: npm run generate
         env:
           NUXT_APP_BASE_URL: /work-portfolio/
+      # Mirror the Pages layout so root-relative links (/work-portfolio/...)
+      # resolve to local files; those are skipped below (file scheme) because
+      # check:site already covers them on every PR.
+      - run: mkdir -p site && cp -r .output/public site/work-portfolio
       - uses: lycheeverse/lychee-action@v2
         with:
-          # External links only; internal ones are checked on every PR by check:site.
           # LinkedIn (999) and some sites (403) block bots, so those count as reachable.
           args: >-
+            --root-dir ${{ github.workspace }}/site
             --scheme https --scheme http
             --exclude-all-private
             --accept 200..=299,403,429,999
             --max-retries 2
-            '.output/public/**/*.html'
+            'site/**/*.html'
           fail: true
