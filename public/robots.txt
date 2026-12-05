@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /resume/CV_2025.pdf
-Disallow: /work-portfolio/resume/CV_2025.pdf
-
-Sitemap: https://josefinaestevez.github.io/work-portfolio/sitemap.xml

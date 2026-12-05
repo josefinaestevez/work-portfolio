@@ -1,11 +1,15 @@
+<script setup lang="ts">
+import { site } from '~/data/site'
+</script>
+
 <template>
   <footer class="site-footer">
     <div class="page-width footer-content">
-      <p>Josefina Estevez · Barcelona, Spain</p>
+      <p>{{ site.name }} · {{ site.location }}</p>
       <NuxtLink class="text-link" to="/contact">Get in touch</NuxtLink>
       <div class="social-links">
         <a
-          href="https://www.linkedin.com/in/josefinaestevez/"
+          :href="site.links.linkedin"
           aria-label="LinkedIn"
           target="_blank"
           rel="noopener noreferrer"
@@ -13,7 +17,7 @@
           <IconsLinkedInIcon />
         </a>
         <a
-          href="https://github.com/josefinaestevez"
+          :href="site.links.github"
           aria-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"
@@ -21,7 +25,7 @@
           <IconsGithubIcon />
         </a>
         <a
-          href="https://www.instagram.com/jochi.estevez/"
+          :href="site.links.instagram"
           aria-label="Instagram"
           target="_blank"
           rel="noopener noreferrer"

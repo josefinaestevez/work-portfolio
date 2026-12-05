@@ -24,6 +24,11 @@ feedback from colleagues.
 - **Explicit prerender routes.** Link crawling is off because the public links
   include the base path while the build output is relative to it. Routes are
   listed in `nuxt.config.ts`.
+- **Site metadata.** Name, role, email, social links and the default
+  description live in [`data/site.ts`](data/site.ts). Every page sets its
+  title and description with `usePageSeo()`.
+- **No `robots.txt`.** Crawlers only read it at the host root, which a project
+  site under `/work-portfolio/` doesn't control.
 - **Checks on the built site.** `check:site` verifies that every route exists
   and every internal link and asset resolves under the base path.
 - **Quality budgets.** Lighthouse CI audits every page on each pull request and
@@ -69,11 +74,11 @@ when changes reach `master`.
 pages/        Routes
 components/   Page intro, section components, cards and icons
 layouts/      Shared navigation and footer
-composables/  usePublicPath
+composables/  usePublicPath, usePageSeo
 data/         Static content
 types/        Shared TypeScript types
 assets/css/   Palette, typography and page styles
-public/       Images, CV, robots.txt, sitemap.xml
+public/       Images, CV, sitemap.xml
 ```
 
 ## Credits and licence

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import { site } from '~/data/site'
 
 // Shown for unknown URLs (GitHub Pages serves the generated 404.html) and unexpected errors.
 const props = defineProps<{
@@ -12,7 +13,8 @@ const heading = computed(() =>
 )
 
 useHead({
-  title: () => `${heading.value} | Josefina Estevez`,
+  title: () => heading.value,
+  titleTemplate: `%s | ${site.name}`,
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 

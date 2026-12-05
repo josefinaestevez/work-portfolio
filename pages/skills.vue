@@ -1,17 +1,13 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
 import { SparklesIcon } from '@heroicons/vue/24/outline'
 import { skillGroups } from '~/data/skills'
 
 const publicPath = usePublicPath()
 
-useHead({
-  title: 'Web Developer Portfolio | Skills',
-  meta: [
-    {
-      property: 'og:title',
-      content: 'Web Developer Portfolio | Skills',
-    },
-  ],
+usePageSeo({
+  title: 'Skills',
+  description: `Technologies and frameworks ${site.name} has used across web, data and AI projects, including TypeScript, React, Vue, Python and the Claude API.`,
 })
 </script>
 <template>

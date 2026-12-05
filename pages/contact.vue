@@ -1,28 +1,24 @@
 <script setup lang="ts">
 import { EnvelopeIcon, PaperClipIcon } from '@heroicons/vue/24/outline'
+import { site } from '~/data/site'
 
 const publicPath = usePublicPath()
 
-useHead({
-  title: 'Web Developer Portfolio | Contact',
-  meta: [
-    {
-      property: 'og:title',
-      content: 'Web Developer Portfolio | Contact',
-    },
-  ],
+usePageSeo({
+  title: 'Contact',
+  description: `Get in touch with ${site.name}, a software engineer in ${site.location}. Send an email or download the CV.`,
 })
 </script>
 <template>
   <section id="contact" class="contact-grid" aria-labelledby="contact-title">
     <PageIntro
-      eyebrow="Barcelona, Spain"
+      :eyebrow="site.location"
       title="Get in touch"
       title-id="contact-title"
       lead="I’m interested in opportunities where I can build software, lead, and help others learn. If you’d like to work together or just say hello, drop me an email."
     >
       <div class="contact-actions">
-        <a class="primary-link" href="mailto:josefinaestevez91@gmail.com">
+        <a class="primary-link" :href="`mailto:${site.email}`">
           <EnvelopeIcon aria-hidden="true" class="size-5" /> Email me
         </a>
         <a

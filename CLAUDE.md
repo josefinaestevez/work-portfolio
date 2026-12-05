@@ -33,22 +33,23 @@ npm run lighthouse     # builds, then audits every page with Lighthouse CI (need
 pages/        Routes: index, about, projects, skills, feedback, contact (all prerendered)
 components/   PageIntro and section components; cards/ and icons/ subfolders
 layouts/      default.vue: shared navigation and footer
-composables/  usePublicPath (prefixes asset paths with the Pages base URL)
+composables/  usePublicPath (prefixes asset paths with the Pages base URL), usePageSeo
 data/         Static content (career, feedback, hobbies, projects, skills)
 types/        Shared TypeScript types and the `landing` page meta declaration
 assets/css/   tailwind.scss (palette, typography) and page styles
-public/       Images, resume PDF, robots.txt, sitemap.xml
+public/       Images, resume PDF, sitemap.xml
 ```
 
 ## Conventions
 
 - Vue SFCs: components with logic use `<script setup lang="ts">` with type-based
-  `defineProps<{ ... }>()`; presentational ones (icons, `Footer.vue`) are template-only. PascalCase file names; single-word component names are allowed.
+  `defineProps<{ ... }>()`; presentational ones (the icons) are template-only. PascalCase file names; single-word component names are allowed.
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: shared palette and typography in `assets/css/tailwind.scss`, semantic classes (`surface-card`, `project-card`) with Tailwind utilities. TODO: confirm whether new styles should go in SCSS classes or inline utilities.
 - Content lists live in `data/`, typed from `types/`, without HTML strings or
   `v-html`.
 - Page headers use the `PageIntro` component.
+- Name, role, email, social links and the default description come from `data/site.ts`. Every page sets its title and description with `usePageSeo()`.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
 - New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off) and to `collect.url` in `lighthouserc.json`.
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { feedback } from '~/data/feedback'
+import { site } from '~/data/site'
 
 const publicPath = usePublicPath()
 const selectedFeedback = feedback.filter((entry) => entry.excerpt)
@@ -7,14 +8,13 @@ const { siteUrl } = useRuntimeConfig().public
 const jsonLd = {
   '@context': 'https://schema.org/',
   '@type': 'WebSite',
-  name: 'Software Engineer Portfolio | Josefina Estevez',
+  name: `Software Engineer Portfolio | ${site.name}`,
   author: {
     '@type': 'Person',
     '@id': '#josefinaestevez',
   },
   url: `${siteUrl}/`,
-  description:
-    "Personal Portfolio Website. Hi, I am Josefina Estevez. I'm a Senior Software Engineer based in Barcelona, Spain, building AI products and product-driven web applications.",
+  description: site.summary,
   keywords:
     'Software Engineer, Senior Software Engineer, AI Engineer, Full Stack Developer, Web Developer',
   image: `${siteUrl}/profile-pics/profile.webp`,
@@ -23,8 +23,8 @@ const personJson = {
   '@context': 'https://schema.org/',
   '@type': 'Person',
   '@id': '#josefinaestevez',
-  name: 'Josefina Estevez',
-  email: 'josefinaestevez91@gmail.com',
+  name: site.name,
+  email: site.email,
   url: `${siteUrl}/`,
 }
 useHead({
@@ -39,6 +39,7 @@ useHead({
     },
   ],
 })
+usePageSeo({ title: site.name, description: site.description })
 definePageMeta({
   landing: true,
 })
@@ -47,8 +48,10 @@ definePageMeta({
   <div>
     <section class="hero" aria-labelledby="name">
       <div>
-        <p class="eyebrow">Senior Software Engineer · Barcelona</p>
-        <h1 id="name">Josefina <span>Estevez.</span></h1>
+        <p class="eyebrow">{{ site.role }} · {{ site.city }}</p>
+        <h1 id="name">
+          {{ site.firstName }} <span>{{ site.lastName }}.</span>
+        </h1>
         <p class="intro">
           I build AI products and web platforms, with a background in music
           tech.

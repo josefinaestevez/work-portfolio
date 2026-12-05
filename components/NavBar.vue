@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
+import { site } from '~/data/site'
 
 const route = useRoute()
 const menuOpen = ref(false)
@@ -35,7 +36,7 @@ function onLinkClick(path: string) {
 <template>
   <header class="site-bar page-width" @keydown.esc="closeMenu">
     <NuxtLink class="wordmark" to="/" @click="onLinkClick('/')">
-      Josefina Estevez
+      {{ site.name }}
     </NuxtLink>
     <button
       ref="menuButton"

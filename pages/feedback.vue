@@ -1,14 +1,10 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
 import { feedback } from '~/data/feedback'
 
-useHead({
-  title: 'Web Developer Portfolio | Feedback',
-  meta: [
-    {
-      property: 'og:title',
-      content: 'Web Developer Portfolio | Feedback',
-    },
-  ],
+usePageSeo({
+  title: 'Feedback',
+  description: `What colleagues, clients and partners say about working with ${site.name}, a senior software engineer.`,
 })
 </script>
 

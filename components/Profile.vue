@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
+
 const publicPath = usePublicPath()
 </script>
 
@@ -8,11 +10,11 @@ const publicPath = usePublicPath()
       :src="publicPath('/profile-pics/profile.jpg')"
       width="700"
       height="700"
-      alt="Josefina Estevez"
+      :alt="site.name"
     />
     <figcaption>
-      <p>Josefina Estevez</p>
-      <span class="eyebrow">Senior Software Engineer</span>
+      <p>{{ site.name }}</p>
+      <span class="eyebrow">{{ site.role }}</span>
     </figcaption>
   </figure>
 </template>

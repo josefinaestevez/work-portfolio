@@ -1,15 +1,11 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
 import { timeline } from '~/data/career'
 import { hobbies } from '~/data/hobbies'
 
-useHead({
-  title: 'Web Developer Portfolio | About',
-  meta: [
-    {
-      property: 'og:title',
-      content: 'Web Developer Portfolio | About',
-    },
-  ],
+usePageSeo({
+  title: 'About',
+  description: `About ${site.name}, a senior software engineer with 11+ years of experience in web applications, microservices, data platforms and AI products.`,
 })
 </script>
 <template>

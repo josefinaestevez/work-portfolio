@@ -1,14 +1,10 @@
 <script setup lang="ts">
+import { site } from '~/data/site'
 import { projects } from '~/data/projects'
 
-useHead({
-  title: 'Web Developer Portfolio | Personal Projects',
-  meta: [
-    {
-      property: 'og:title',
-      content: 'Web Developer Portfolio | Personal Projects',
-    },
-  ],
+usePageSeo({
+  title: 'Personal Projects',
+  description: `Personal projects by ${site.name} in software, music and more, including Veyra, Phase, JOCHI and Neptu Goods.`,
 })
 </script>
 <template>
