@@ -16,5 +16,8 @@ useHead(() => ({
 </script>
 
 <template>
-  <NuxtPage />
+  <NuxtRouteAnnouncer />
+  <NuxtLayout>
+    <NuxtPage />
+  </NuxtLayout>
 </template>

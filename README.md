@@ -1,86 +1,83 @@
-<div>
-    <img src="public/favicon-bw.png" alt="favicon" width="100"/>
-</div>
+# Josefina Estevez · Portfolio
 
-# Personal Portfolio Website
+My personal portfolio: selected work, career timeline, skills, side projects and
+feedback from colleagues.
 
-A personal porfolio website built with Nuxt3 and tailwindCSS
+**Live:** [josefinaestevez.github.io/work-portfolio](https://josefinaestevez.github.io/work-portfolio/)
 
-The homepage showcases selected work from NaNLABS / Machine & Folk, TIDAL,
-and Veyra, plus three excerpts from the Feedback page. The About and Projects
-pages provide the full career timeline and personal project list.
+![Home page of the portfolio](docs/screenshot.jpg)
 
-All pages share the editorial palette, typography, navigation, and footer
-from `assets/css/tailwind.scss` and `layouts/default.vue`. Project descriptions
-and links are visible on both touch and desktop.
+## Stack
 
-## Technologies used
+- [Nuxt 3](https://nuxt.com/) (Vue 3), statically generated
+- [Tailwind CSS](https://tailwindcss.com/) and [Sass](https://sass-lang.com/)
+- [Heroicons](https://heroicons.com/)
+- [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
+- GitHub Actions and GitHub Pages
 
-- [Nuxt 3](https://v3.nuxtjs.org/)
-- [TailwindCSS](https://tailwindcss.com/)
-- [Heroicons](https://vue-hero-icons.netlify.app/)
-- [Eslint](https://eslint.org/)
-- [SASS](https://sass-lang.com/)
+## Technical decisions
 
-## Build Setup
+- **Static generation.** The site has no server endpoints, so every route is
+  prerendered and served by GitHub Pages.
+- **Base path.** The site lives under `/work-portfolio/`. Paths to files in
+  `public/` go through the `usePublicPath()` composable.
+- **Explicit prerender routes.** Link crawling is off because the public links
+  include the base path while the build output is relative to it. Routes are
+  listed in `nuxt.config.ts`.
+- **Checks on the built site.** `check:site` verifies that every route exists
+  and every internal link and asset resolves under the base path.
+- **Quality budgets.** Lighthouse CI audits every page on each pull request and
+  fails below performance 85, accessibility 95, best practices 95 or SEO 95
+  (see [`lighthouserc.json`](lighthouserc.json)).
+- **External links** are checked weekly, without blocking pull requests.
+
+## Running locally
+
+Requires Node 22.19 or later.
 
 ```bash
-# install dependencies
-$ npm install
+npm install
+npm run dev          # http://localhost:3000
+```
 
-# serve with hot reload at localhost:3000
-$ npm run dev
+| Command                | What it does                                   |
+| ---------------------- | ---------------------------------------------- |
+| `npm run lint`         | ESLint                                         |
+| `npm run format`       | Format with Prettier                           |
+| `npm run format:check` | Check formatting, as in CI                     |
+| `npm run generate`     | Generate the static site into `.output/public` |
+| `npm run check:site`   | Check routes, links and assets of the output   |
+| `npm run lighthouse`   | Build and audit every page (needs Chrome)      |
 
-# build for production and preview
-$ npm run build
-$ npm run start
+To reproduce the production build:
 
+```bash
+NUXT_APP_BASE_URL=/work-portfolio/ npm run generate
+NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site
 ```
 
 ## Deployment
 
-The portfolio is published at
-[josefinaestevez.github.io/work-portfolio](https://josefinaestevez.github.io/work-portfolio/).
-It has no server endpoints, so GitHub Pages can serve all six pages from the
-public repository on GitHub Free. The [Pages workflow](.github/workflows/pages.yml)
-builds the site on pull requests and publishes `.output/public` from `master`.
+The [Pages workflow](.github/workflows/pages.yml) runs lint, format check,
+generate and the site check on pull requests, and publishes `.output/public`
+when changes reach `master`.
 
-To generate the same output locally:
+## Structure
 
-```bash
-NUXT_APP_BASE_URL=/work-portfolio/ npm run generate
+```
+pages/        Routes
+components/   Section components, cards and icons
+layouts/      Shared navigation and footer
+composables/  usePublicPath
+data/         Static content
+types/        Shared TypeScript types
+assets/css/   Palette, typography and page styles
+public/       Images, CV, robots.txt, sitemap.xml
 ```
 
-## Lighthouse
+## Credits and licence
 
-The [Lighthouse workflow](.github/workflows/lighthouse.yml) audits all six
-pages on every pull request and fails it if a score drops below the minimum:
-performance 85, accessibility 95, best practices 95, SEO 95
-(see [`lighthouserc.json`](lighthouserc.json)). The scores appear in the job
-summary, and the full reports are attached as the `lighthouse-reports`
-artifact.
-
-To run it locally (needs Node 22.19+ and Chrome):
-
-```bash
-npm run lighthouse
-```
-
-## Tools, Resources and References
-
-- [Favicon Generator](https://favicon.io/favicon-generator/)
-- [Resume maker](https://resumake.io/)
-- [Image file extension converter](https://convertio.co/jpg-webp/)
-- [Coolors - Trending Color Palettes](https://coolors.co/palettes/trending)
-- [How to trigger a file download when clicking an HTML button or JavaScript](https://www.geeksforgeeks.org/how-to-trigger-a-file-download-when-clicking-an-html-button-or-javascript/)
-- [Stagger animation using GSAP in Vuejs | Vue animation](https://www.youtube.com/watch?v=qk7Xj4Q0IuE&ab_channel=TheDevEnv)
-- [Web Design for Web Developers: Build Beautiful Websites!](https://www.udemy.com/course/web-design-secrets/)
-- [Learn our UX/UI process - Real client project](https://www.youtube.com/watch?v=gRqHEjATSCE&ab_channel=Malewicz)
-- [Beautiful, High-Resolution No Cost Stock Images](https://negativespace.co/)
-- [15 Web Developer Portfolios to Inspire You](https://www.freecodecamp.org/news/15-web-developer-portfolios-to-inspire-you-137fb1743cae/)
-- [How to create theme toggle composable](https://github.com/adityar15/nuxt3socket/blob/master/composables/useTheme.ts)
-- [NuroDev Developer Portfolio](https://nuro.dev/timeline)
-
-## Remarks
-
-- Please remove my Google Analytic Script before using this project.
+Forked from [eazypau/portfolio-nuxt3](https://github.com/eazypau/portfolio-nuxt3)
+by Po Yi Zhi, and substantially redesigned since. Released under the
+[MIT License](LICENSE.md). The React and Next.js icons come from
+[Devicon](https://devicon.dev/) (MIT).

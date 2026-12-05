@@ -128,6 +128,22 @@ a:focus-visible {
   text-underline-offset: 0.25em;
 }
 
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 10;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+#main:focus {
+  outline: none;
+}
+
 .tech-list {
   display: flex;
   flex-wrap: wrap;

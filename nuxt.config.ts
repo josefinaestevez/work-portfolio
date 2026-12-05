@@ -49,11 +49,6 @@ export default defineNuxtConfig({
           property: 'og:image',
           content: `${SITE_URL}/profile-pics/profile.webp`,
         },
-        // google site verification
-        // {
-        //   name: "google-site-verification",
-        //   content: "CpKqeACrIS7JLwdilAnMgoDicJnoBaNmupPoq6fUtFs",
-        // },
       ],
     },
   },
@@ -62,10 +57,6 @@ export default defineNuxtConfig({
 
   tailwindcss: {
     cssPath: '~/assets/css/tailwind.scss',
-  },
-
-  build: {
-    transpile: ['@heroicons/vue'],
   },
 
   nitro: {
@@ -79,7 +70,6 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      NUXT_GTM_ID: process.env.NUXT_GTM_ID,
       siteUrl: SITE_URL,
     },
   },

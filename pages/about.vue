@@ -78,7 +78,6 @@ const timeline = [
   {
     logo: '/work/devsar.jpeg',
     location: 'La Plata, Argentina',
-    logoBorderColor: '#7303C0',
     companyName:
       "DevsAr (Acquired after by <a href='https://www.ripio.com/' target='_blank'>Ripio</a>)",
     duration: 'April 2016 - April 2019',
@@ -135,7 +134,7 @@ useHead({
 })
 </script>
 <template>
-  <NuxtLayout name="default">
+  <div>
     <header class="page-intro">
       <p class="eyebrow">Software · Music · AI</p>
       <h1>About me</h1>
@@ -199,7 +198,7 @@ useHead({
     <div class="about-section">
       <Hobbies :hobbies="hobbies" />
     </div>
-  </NuxtLayout>
+  </div>
 </template>
 
 <style scoped lang="scss">

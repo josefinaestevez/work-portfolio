@@ -46,16 +46,6 @@ defineProps({
         >
           Instagram <span aria-hidden="true">↗</span>
         </a>
-        <a
-          v-if="projectDetails.githubLink"
-          class="text-link"
-          :href="projectDetails.githubLink"
-          target="_blank"
-          rel="noopener noreferrer"
-          :aria-label="`View code: ${projectDetails.title} on GitHub`"
-        >
-          View code <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </div>
   </article>
