@@ -31,9 +31,7 @@ const goHome = () => clearError({ redirect: '/' })
         <p v-if="notFound">
           This page doesn’t exist or has moved. Try one of these instead.
         </p>
-        <p v-else>
-          Please try again, or head back to the home page.
-        </p>
+        <p v-else>Please try again, or head back to the home page.</p>
       </header>
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="button" class="primary-link" @click="goHome">
