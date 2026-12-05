@@ -13,7 +13,7 @@ const hobbies = [
   {
     title: 'Travel',
     text: 'Exploring new places, cultures, and cuisines is my favorite way to recharge and gain new perspectives.',
-    image: '/hobbies/travel.jpg',
+    image: '/hobbies/travel.webp',
   },
 ]
 
@@ -42,7 +42,7 @@ const timeline = [
     ],
   },
   {
-    logo: '/work/block-white.gif',
+    logo: '/work/block-white.webp',
     companyName:
       "<a class='underline-offset-2' href='https://tidal.com/' target='_blank'>TIDAL</a> (<a href='https://block.xyz/' target='_blank'>Block</a>)",
     jobTitle: 'Senior Software Engineer (L5 → L6)',
@@ -56,7 +56,7 @@ const timeline = [
     techStack: ['NuxtJS', 'VueJS', 'Express', 'Microservices', 'MongoDB'],
   },
   {
-    logo: '/work/bmat.jpeg',
+    logo: '/work/bmat.webp',
     location: 'Barcelona, Spain',
     companyName:
       "<a href='https://www.bmat.com/' target='_blank'>BMAT Music Innovators</a>",
