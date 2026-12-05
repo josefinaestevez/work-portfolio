@@ -131,10 +131,6 @@ useHead({
       property: 'og:title',
       content: 'Web Developer Portfolio | About',
     },
-    {
-      property: 'og:site_name',
-      content: 'Web Developer Portfolio | About',
-    },
   ],
 })
 </script>
