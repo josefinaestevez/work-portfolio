@@ -83,7 +83,8 @@
 }
 
 .card-art {
-  height: 143px;
+  // Grows with the full-width card so the screenshot isn't cropped to a strip
+  height: clamp(143px, 30vw, 215px);
   background: var(--night);
 
   svg,
@@ -92,6 +93,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  // Keeps the mark above the title in frame when the screenshot is cropped
+  img {
+    object-position: center 40%;
   }
 }
 
@@ -150,6 +156,10 @@
   .home-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
+  }
+
+  .card-art {
+    height: 143px;
   }
 
   .card-copy {

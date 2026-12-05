@@ -51,12 +51,14 @@ public/       Images, resume PDF, sitemap.xml
 - Colours: use the tokens, as utilities (`text-muted`, `bg-tint`) or
   `var(--muted)` in stylesheets. Add new ones as a variable in
   `assets/css/tailwind.scss` and a colour in `tailwind.config.mjs`. Colours used
-  by a single illustration stay in its component.
+  by a single illustration stay in its component. The tokens don't support
+  opacity modifiers: `bg-plum/50` generates nothing.
 - Breakpoints: Tailwind's `sm` (640px), `md` (768px, mobile to desktop) and `lg`
   (1024px). Write mobile-first, with `sm:`/`md:`/`lg:` or `@screen md` in
   stylesheets; no custom pixel media queries.
-- Images below the fold use `loading="lazy"`; size files to about twice their
-  displayed size, at most.
+- Images below the fold use `loading="lazy"`. As a guideline, size new image
+  files to at most about twice their displayed size (some existing files are
+  larger).
 - Content lists live in `data/`, typed from `types/`, without HTML strings or
   `v-html`.
 - Page headers use the `PageIntro` component.
