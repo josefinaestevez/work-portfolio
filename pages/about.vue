@@ -78,7 +78,6 @@ const timeline = [
   {
     logo: '/work/devsar.jpeg',
     location: 'La Plata, Argentina',
-    logoBorderColor: '#7303C0',
     companyName:
       "DevsAr (Acquired after by <a href='https://www.ripio.com/' target='_blank'>Ripio</a>)",
     duration: 'April 2016 - April 2019',
