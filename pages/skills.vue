@@ -1,88 +1,43 @@
 <script setup>
-const skills = [
+const skillGroups = [
   {
-    imgUrl: '/skills/javascript.svg',
-    name: 'JavaScript',
-    width: 150,
-    height: 150,
+    title: 'Frontend',
+    skills: [
+      { name: 'JavaScript', imgUrl: '/skills/javascript.svg' },
+      { name: 'TypeScript', imgUrl: '/skills/typescript.svg' },
+      { name: 'React', imgUrl: '/skills/react.svg' },
+      { name: 'Next.js', imgUrl: '/skills/nextjs.svg' },
+      { name: 'Vue', imgUrl: '/skills/vuejs.svg' },
+      { name: 'NuxtJS', imgUrl: '/skills/nuxtjs.svg' },
+      { name: 'HTML', imgUrl: '/skills/html5.svg' },
+      { name: 'CSS', imgUrl: '/skills/css.png' },
+    ],
   },
   {
-    imgUrl: '/skills/typescript.svg',
-    name: 'TypeScript',
-    width: 150,
-    height: 150,
+    title: 'Backend and data',
+    skills: [
+      { name: 'NodeJS', imgUrl: '/skills/nodejs.svg' },
+      { name: 'Python', imgUrl: '/skills/python.svg' },
+      { name: 'Django', imgUrl: '/skills/django.svg' },
+      { name: 'PostgreSQL', imgUrl: '/skills/postgresql.svg' },
+      { name: 'MongoDB', imgUrl: '/skills/mongodb.svg' },
+    ],
   },
   {
-    imgUrl: '/skills/vuejs.svg',
-    name: 'Vue',
-    width: 150,
-    height: 150,
+    title: 'AI',
+    skills: [
+      { name: 'Claude API' },
+      { name: 'LLM agents' },
+      { name: 'Agent evaluation' },
+    ],
   },
   {
-    imgUrl: '/skills/nuxtjs.svg',
-    name: 'NuxtJS',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/html5.svg',
-    name: 'HTML',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/nodejs.svg',
-    name: 'NodeJS',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/git.svg',
-    name: 'Git',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/shopify.svg',
-    name: 'Shopify',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/python.svg',
-    name: 'Python',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/django.svg',
-    name: 'Django',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/mongodb.svg',
-    name: 'MongoDB',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/postgresql.svg',
-    name: 'PostgreSQL',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/figma.png',
-    name: 'Figma',
-    width: 150,
-    height: 150,
-  },
-  {
-    imgUrl: '/skills/css.png',
-    name: 'CSS',
-    width: 150,
-    height: 150,
+    title: 'Tools',
+    skills: [
+      { name: 'Git', imgUrl: '/skills/git.svg' },
+      { name: 'Figma', imgUrl: '/skills/figma.png' },
+      { name: 'Shopify', imgUrl: '/skills/shopify.svg' },
+    ],
   },
 ]
 useHead({
@@ -97,6 +52,6 @@ useHead({
 </script>
 <template>
   <NuxtLayout name="default">
-    <Skills :skill-set="skills" />
+    <Skills :skill-groups="skillGroups" />
   </NuxtLayout>
 </template>
