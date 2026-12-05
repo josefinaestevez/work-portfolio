@@ -22,6 +22,7 @@ defineProps({
       />
       <div>
         <p class="eyebrow">{{ careerDetails.duration }}</p>
+        <!-- eslint-disable-next-line vue/no-v-html -- static, trusted markup from pages/about.vue -->
         <h3 class="card-title mt-2" v-html="careerDetails.companyName"></h3>
         <p v-if="careerDetails.jobTitle" class="mt-1 font-semibold">
           {{ careerDetails.jobTitle }}

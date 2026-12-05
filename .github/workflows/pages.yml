@@ -20,7 +20,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: npm run generate
+        env:
+          NUXT_APP_BASE_URL: /work-portfolio/
+      - run: npm run check:site
         env:
           NUXT_APP_BASE_URL: /work-portfolio/
       - uses: actions/upload-pages-artifact@v3

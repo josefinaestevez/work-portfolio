@@ -10,22 +10,23 @@
     "build": "nuxi build",
     "generate": "nuxi generate",
     "start": "node .output/server/index.mjs",
-    "lint": "eslint --ext \".ts,.js,.vue\" --ignore-path .gitignore .",
-    "format": "prettier --write ."
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:site": "node scripts/check-site.mjs"
   },
   "devDependencies": {
-    "@nuxtjs/tailwindcss": "^6.8.0",
-    "eslint": "^8.49.0",
-    "eslint-config-prettier": "^9.0.0",
-    "eslint-plugin-nuxt": "^4.0.0",
-    "eslint-plugin-prettier": "^5.0.0",
-    "eslint-plugin-vue": "^9.17.0",
-    "nuxt": "^3.7.3",
-    "prettier": "^3.4.2",
-    "sass": "^1.67.0",
-    "sass-loader": "^13.3.2"
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxtjs/tailwindcss": "^6.14.0",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.9",
+    "nuxt": "^3.21.11",
+    "prettier": "^3.10.2",
+    "sass": "^1.108.2",
+    "sass-loader": "^13.3.2",
+    "typescript": "^6.0.3"
   },
   "dependencies": {
-    "@heroicons/vue": "^2.0.18"
+    "@heroicons/vue": "^2.2.0"
   }
 }
