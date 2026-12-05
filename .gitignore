@@ -9,3 +9,5 @@ nuxt.d.ts
 
 # Claude Code (local settings only; .claude/commands/ is committed)
 .claude/settings.local.json
+.lighthouse
+.lighthouseci
