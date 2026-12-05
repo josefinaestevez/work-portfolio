@@ -1,0 +1,35 @@
+name: External links
+
+# Weekly, not on PRs: other sites being down shouldn't block changes here.
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+        env:
+          NUXT_APP_BASE_URL: /work-portfolio/
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # External links only; internal ones are checked on every PR by check:site.
+          # LinkedIn (999) and some sites (403) block bots, so those count as reachable.
+          args: >-
+            --scheme https --scheme http
+            --exclude-all-private
+            --accept 200..=299,403,429,999
+            --max-retries 2
+            '.output/public/**/*.html'
+          fail: true
