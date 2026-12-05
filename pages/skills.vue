@@ -51,7 +51,5 @@ useHead({
 })
 </script>
 <template>
-  <NuxtLayout name="default">
-    <Skills :skill-groups="skillGroups" />
-  </NuxtLayout>
+  <Skills :skill-groups="skillGroups" />
 </template>

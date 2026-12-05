@@ -73,7 +73,5 @@ useHead({
 })
 </script>
 <template>
-  <NuxtLayout name="default">
-    <Projects :projects="projects" />
-  </NuxtLayout>
+  <Projects :projects="projects" />
 </template>

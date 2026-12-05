@@ -40,11 +40,11 @@ useHead({
   ],
 })
 definePageMeta({
-  layout: false,
+  landing: true,
 })
 </script>
 <template>
-  <NuxtLayout name="default" landing>
+  <div>
     <section class="hero" aria-labelledby="name">
       <div>
         <p class="eyebrow">Senior Software Engineer · Barcelona</p>
@@ -223,7 +223,7 @@ definePageMeta({
         />
       </div>
     </section>
-  </NuxtLayout>
+  </div>
 </template>
 
 <style scoped lang="scss" src="~/assets/css/portfolio-home.scss"></style>

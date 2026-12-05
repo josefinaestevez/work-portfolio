@@ -134,7 +134,7 @@ useHead({
 })
 </script>
 <template>
-  <NuxtLayout name="default">
+  <div>
     <header class="page-intro">
       <p class="eyebrow">Software · Music · AI</p>
       <h1>About me</h1>
@@ -198,7 +198,7 @@ useHead({
     <div class="about-section">
       <Hobbies :hobbies="hobbies" />
     </div>
-  </NuxtLayout>
+  </div>
 </template>
 
 <style scoped lang="scss">
