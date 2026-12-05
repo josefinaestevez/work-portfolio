@@ -22,6 +22,7 @@ const categories = Object.entries(labels).map(([key, label]) => ({
 }))
 
 const cell = (score, min) => {
+  if (score === null || score === undefined) return 'n/a'
   const value = Math.round(score * 100)
   return value >= min ? `${value}` : `**${value}** ❌`
 }

@@ -15,5 +15,9 @@ cp -R .output/public .lighthouse/site/work-portfolio
 status=0
 npx lhci autorun || status=$?
 
-node scripts/lighthouse-summary.mjs
+if [[ -f .lighthouse/reports/manifest.json ]]; then
+  node scripts/lighthouse-summary.mjs
+else
+  echo "No Lighthouse reports were written; see the lhci output above." >&2
+fi
 exit "$status"
