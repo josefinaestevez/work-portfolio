@@ -1,4 +1,6 @@
-<script setup>
+<script setup lang="ts">
+import { site } from '~/data/site'
+
 const publicPath = usePublicPath()
 </script>
 
@@ -8,42 +10,39 @@ const publicPath = usePublicPath()
       :src="publicPath('/profile-pics/profile.jpg')"
       width="700"
       height="700"
-      alt="Josefina Estevez"
+      :alt="site.name"
     />
     <figcaption>
-      <p>Josefina Estevez</p>
-      <span class="eyebrow">Senior Software Engineer</span>
+      <p>{{ site.name }}</p>
+      <span class="eyebrow">{{ site.role }}</span>
     </figcaption>
   </figure>
 </template>
 
 <style scoped lang="scss">
 .profile {
-  width: min(100%, 280px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
   padding: 12px;
 
   img {
-    width: 100%;
+    width: 64px;
     height: auto;
     border-radius: 4px;
   }
 
-  figcaption {
-    padding: 10px 4px 4px;
-  }
-
-  @media (max-width: 759px) {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: fit-content;
+  @screen md {
+    display: block;
+    width: min(100%, 280px);
 
     img {
-      width: 64px;
+      width: 100%;
     }
 
     figcaption {
-      padding: 0;
+      padding: 10px 4px 4px;
     }
   }
 }

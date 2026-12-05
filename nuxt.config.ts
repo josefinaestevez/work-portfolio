@@ -1,4 +1,5 @@
 import { defineNuxtConfig } from 'nuxt/config'
+import { site } from './data/site'
 
 const SITE_URL = (
   process.env.NUXT_PUBLIC_SITE_URL ||
@@ -12,38 +13,27 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en',
       },
-      title: 'Web Developer Portfolio | Josefina Estevez',
+      // Defaults for the served HTML; pages set their own with usePageSeo()
+      title: site.name,
+      titleTemplate: site.titleTemplate,
       meta: [
         {
           name: 'viewport',
           content: 'width=device-width, initial-scale=1, viewport-fit=cover',
         },
-        {
-          name: 'description',
-          content:
-            "Personal Portfolio Website. Hi, I am Josefina Estevez. I'm a Senior Software Engineer based in Barcelona, Spain, building AI products and product-driven web applications. Check out my experience and projects.",
-        },
+        { name: 'description', content: site.description },
         { name: 'format-detection', content: 'telephone=no' },
-        { property: 'author', content: 'Josefina Estevez' },
+        { property: 'author', content: site.name },
         {
           name: 'keywords',
-          content:
-            'Web Developer, Front End Developer, Frontend Developer, Software Developer, Software Engineer, Senior Software Engineer, AI Engineer, Josefina Estevez',
+          content: `Web Developer, Front End Developer, Frontend Developer, Software Developer, Software Engineer, Senior Software Engineer, AI Engineer, ${site.name}`,
         },
         // social meta tags
-        {
-          property: 'og:site_name',
-          content: 'Web Developer Portfolio | Josefina Estevez',
-        },
-        {
-          property: 'og:title',
-          content: 'Web Developer Portfolio | Josefina Estevez',
-        },
-        {
-          property: 'og:description',
-          content:
-            "Personal Portfolio Website. Hi, I am Josefina Estevez. I'm a Senior Software Engineer based in Barcelona, Spain, building AI products and product-driven web applications. Check out my experience and projects.",
-        },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:site_name', content: site.title },
+        { property: 'og:title', content: site.title },
+        { property: 'og:description', content: site.description },
+        { name: 'twitter:card', content: 'summary_large_image' },
         // sharing thumbmail img
         {
           property: 'og:image',

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 // The error page keeps the failed route, so its meta can't set the padding.
 const error = useError()
 </script>

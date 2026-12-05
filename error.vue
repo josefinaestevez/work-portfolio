@@ -1,11 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import type { NuxtError } from '#app'
+import { site } from '~/data/site'
+
 // Shown for unknown URLs (GitHub Pages serves the generated 404.html) and unexpected errors.
-const props = defineProps({
-  error: {
-    type: Object,
-    required: true,
-  },
-})
+const props = defineProps<{
+  error: NuxtError
+}>()
 
 const notFound = computed(() => props.error.statusCode === 404)
 const heading = computed(() =>
@@ -13,7 +13,8 @@ const heading = computed(() =>
 )
 
 useHead({
-  title: () => `${heading.value} | Josefina Estevez`,
+  title: () => heading.value,
+  titleTemplate: `%s | ${site.name}`,
   meta: [{ name: 'robots', content: 'noindex' }],
 })
 
@@ -23,16 +24,16 @@ const goHome = () => clearError({ redirect: '/' })
 <template>
   <NuxtLayout name="default">
     <section aria-labelledby="error-title">
-      <header class="page-intro">
-        <p class="eyebrow">
-          {{ notFound ? 'Error 404' : `Error ${error.statusCode || 500}` }}
-        </p>
-        <h1 id="error-title">{{ heading }}</h1>
-        <p v-if="notFound">
-          This page doesn’t exist or has moved. Try one of these instead.
-        </p>
-        <p v-else>Please try again, or head back to the home page.</p>
-      </header>
+      <PageIntro
+        :eyebrow="notFound ? 'Error 404' : `Error ${error.statusCode || 500}`"
+        :title="heading"
+        title-id="error-title"
+        :lead="
+          notFound
+            ? 'This page doesn’t exist or has moved. Try one of these instead.'
+            : 'Please try again, or head back to the home page.'
+        "
+      />
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
         <button type="button" class="primary-link" @click="goHome">
           Back to home

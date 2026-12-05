@@ -12,6 +12,7 @@
   --line: #ded3d9;
   --surface: #fffcf8;
   --tint: #efe7ed;
+  --night: #27212d;
 }
 
 body {
@@ -47,11 +48,11 @@ a:focus-visible {
 }
 
 .page-width {
-  width: min(1120px, calc(100% - 64px));
+  width: calc(100% - 40px);
   margin-inline: auto;
 
-  @media (max-width: 700px) {
-    width: calc(100% - 40px);
+  @screen md {
+    width: min(1120px, calc(100% - 64px));
   }
 }
 
