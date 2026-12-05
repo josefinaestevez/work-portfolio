@@ -6,3 +6,6 @@ nuxt.d.ts
 /dist
 .env.local
 .DS_Store
+
+# Claude Code (local settings only; .claude/commands/ is committed)
+.claude/settings.local.json
