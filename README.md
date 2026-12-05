@@ -46,7 +46,6 @@ npm run dev          # http://localhost:3000
 | `npm run format`       | Format with Prettier                           |
 | `npm run format:check` | Check formatting, as in CI                     |
 | `npm run generate`     | Generate the static site into `.output/public` |
-| `npm run preview`      | Preview the build                              |
 | `npm run check:site`   | Check routes, links and assets of the output   |
 | `npm run lighthouse`   | Build and audit every page (needs Chrome)      |
 
@@ -78,6 +77,7 @@ public/       Images, CV, robots.txt, sitemap.xml
 
 ## Credits and licence
 
-The project started in 2021 from a portfolio template by Po Yi Zhi (eazypau) and
-has been redesigned since. Released under the [MIT License](LICENSE.md). The
-React and Next.js icons come from [Devicon](https://devicon.dev/) (MIT).
+Forked from [eazypau/portfolio-nuxt3](https://github.com/eazypau/portfolio-nuxt3)
+by Po Yi Zhi, and substantially redesigned since. Released under the
+[MIT License](LICENSE.md). The React and Next.js icons come from
+[Devicon](https://devicon.dev/) (MIT).

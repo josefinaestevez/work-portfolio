@@ -9,7 +9,6 @@
     "dev": "nuxi dev",
     "build": "nuxi build",
     "generate": "nuxi generate",
-    "preview": "nuxi preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
