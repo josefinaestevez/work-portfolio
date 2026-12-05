@@ -9,7 +9,7 @@ feedback from colleagues.
 
 ## Stack
 
-- [Nuxt 3](https://nuxt.com/) (Vue 3), statically generated
+- [Nuxt 3](https://nuxt.com/) (Vue 3) and TypeScript, statically generated
 - [Tailwind CSS](https://tailwindcss.com/) and [Sass](https://sass-lang.com/)
 - [Heroicons](https://heroicons.com/)
 - [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
@@ -43,6 +43,7 @@ npm run dev          # http://localhost:3000
 | Command                | What it does                                   |
 | ---------------------- | ---------------------------------------------- |
 | `npm run lint`         | ESLint                                         |
+| `npm run typecheck`    | Type-check the app with vue-tsc                |
 | `npm run format`       | Format with Prettier                           |
 | `npm run format:check` | Check formatting, as in CI                     |
 | `npm run generate`     | Generate the static site into `.output/public` |
@@ -59,7 +60,7 @@ NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site
 ## Deployment
 
 The [Pages workflow](.github/workflows/pages.yml) runs lint, format check,
-generate and the site check on pull requests, and publishes `.output/public`
+type check, generate and the site check on pull requests, and publishes `.output/public`
 when changes reach `master`.
 
 ## Structure

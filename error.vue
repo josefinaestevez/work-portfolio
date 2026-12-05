@@ -1,11 +1,10 @@
-<script setup>
+<script setup lang="ts">
+import type { NuxtError } from '#app'
+
 // Shown for unknown URLs (GitHub Pages serves the generated 404.html) and unexpected errors.
-const props = defineProps({
-  error: {
-    type: Object,
-    required: true,
-  },
-})
+const props = defineProps<{
+  error: NuxtError
+}>()
 
 const notFound = computed(() => props.error.statusCode === 404)
 const heading = computed(() =>

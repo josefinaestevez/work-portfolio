@@ -1,12 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import type { CareerEntry } from '~/types'
+
 const publicPath = usePublicPath()
 
-defineProps({
-  careerDetails: {
-    type: Object,
-    required: true,
-  },
-})
+defineProps<{
+  careerDetails: CareerEntry
+}>()
 </script>
 
 <template>

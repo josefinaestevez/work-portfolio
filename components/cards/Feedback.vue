@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import type { FeedbackEntry, Author } from '~/types'
 
-const props = defineProps({
-  feedback: {
-    type: Object as () => FeedbackEntry,
-    required: true,
-  },
-  compact: Boolean,
-})
+const props = defineProps<{
+  feedback: FeedbackEntry
+  compact?: boolean
+}>()
 
 const quote = computed(() =>
   props.compact && props.feedback.excerpt

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { timeline } from '~/data/career'
 import { hobbies } from '~/data/hobbies'
 

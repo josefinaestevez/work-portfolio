@@ -1,12 +1,11 @@
-<script setup>
+<script setup lang="ts">
+import type { Hobby } from '~/types'
+
 const publicPath = usePublicPath()
 
-defineProps({
-  hobbies: {
-    type: Array,
-    default: () => [],
-  },
-})
+defineProps<{
+  hobbies: Hobby[]
+}>()
 </script>
 
 <template>

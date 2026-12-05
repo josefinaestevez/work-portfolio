@@ -10,6 +10,7 @@
     "build": "nuxi build",
     "generate": "nuxi generate",
     "lint": "eslint .",
+    "typecheck": "nuxi typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "check:site": "node scripts/check-site.mjs",
@@ -24,7 +25,8 @@
     "nuxt": "^3.21.11",
     "prettier": "^3.10.2",
     "sass": "^1.108.2",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.4.0"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0"

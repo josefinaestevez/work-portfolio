@@ -16,6 +16,7 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 npm install
 npm run dev        # http://localhost:3000
 npm run lint
+npm run typecheck      # vue-tsc over the whole app (nuxi typecheck)
 npm run format         # Prettier (write)
 npm run format:check   # Prettier (check, as in CI)
 NUXT_APP_BASE_URL=/work-portfolio/ npm run generate     # same output as the Pages workflow
@@ -24,7 +25,7 @@ npm run lighthouse     # builds, then audits every page with Lighthouse CI (need
 ```
 
 - Test: no unit or browser tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL.
-- CI: `pages.yml` runs lint, `format:check`, `generate` and `check:site` on every PR to `master`, and deploys on push. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
+- CI: `pages.yml` runs lint, `format:check`, `typecheck`, `generate` and `check:site` on every PR to `master`, and deploys on push. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
 
 ## Structure
 
@@ -34,14 +35,15 @@ components/   PageIntro and section components; cards/ and icons/ subfolders
 layouts/      default.vue: shared navigation and footer
 composables/  usePublicPath (prefixes asset paths with the Pages base URL)
 data/         Static content (career, feedback, hobbies, projects, skills)
-types/        Shared TypeScript types
+types/        Shared TypeScript types and the `landing` page meta declaration
 assets/css/   tailwind.scss (palette, typography) and page styles
 public/       Images, resume PDF, robots.txt, sitemap.xml
 ```
 
 ## Conventions
 
-- Vue SFCs: components with logic use `<script setup>`; presentational ones (icons, `Footer.vue`) are template-only. PascalCase file names; single-word component names are allowed.
+- Vue SFCs: components with logic use `<script setup lang="ts">` with type-based
+  `defineProps<{ ... }>()`; presentational ones (icons, `Footer.vue`) are template-only. PascalCase file names; single-word component names are allowed.
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: shared palette and typography in `assets/css/tailwind.scss`, semantic classes (`surface-card`, `project-card`) with Tailwind utilities. TODO: confirm whether new styles should go in SCSS classes or inline utilities.
 - Content lists live in `data/`, typed from `types/`, without HTML strings or

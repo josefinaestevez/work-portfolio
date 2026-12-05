@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { SparklesIcon } from '@heroicons/vue/24/outline'
 import { skillGroups } from '~/data/skills'
 

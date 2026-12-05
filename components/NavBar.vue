@@ -1,9 +1,9 @@
-<script setup>
+<script setup lang="ts">
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 
 const route = useRoute()
 const menuOpen = ref(false)
-const menuButton = ref(null)
+const menuButton = ref<HTMLButtonElement | null>(null)
 const links = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
@@ -27,7 +27,7 @@ function closeMenu() {
   menuButton.value?.focus()
 }
 
-function onLinkClick(path) {
+function onLinkClick(path: string) {
   if (route.path.toLowerCase() === path) closeMenu()
 }
 </script>

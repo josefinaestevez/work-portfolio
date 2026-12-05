@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 const publicPath = usePublicPath()
 const route = useRoute()
 const { siteUrl } = useRuntimeConfig().public

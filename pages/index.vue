@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { feedback } from '~/data/feedback'
 
 const publicPath = usePublicPath()
@@ -30,11 +30,11 @@ const personJson = {
 useHead({
   script: [
     {
-      children: JSON.stringify(jsonLd),
+      innerHTML: JSON.stringify(jsonLd),
       type: 'application/ld+json',
     },
     {
-      children: JSON.stringify(personJson),
+      innerHTML: JSON.stringify(personJson),
       type: 'application/ld+json',
     },
   ],
