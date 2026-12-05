@@ -80,7 +80,7 @@ usePageSeo({
   justify-items: start;
   gap: clamp(20px, 5vw, 56px);
 
-  @media (min-width: 760px) {
+  @screen md {
     grid-template-areas: 'copy profile';
     grid-template-columns: minmax(0, 1fr) minmax(200px, 280px);
   }
@@ -98,12 +98,10 @@ usePageSeo({
 
 .about-skills {
   display: grid;
+  // Two lists side by side whenever each gets at least 11rem
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 8px 24px;
   margin-block: 14px;
-
-  @media (min-width: 500px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
 
   ul {
     list-style: disc outside;

@@ -21,31 +21,28 @@ const publicPath = usePublicPath()
 
 <style scoped lang="scss">
 .profile {
-  width: min(100%, 280px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
   padding: 12px;
 
   img {
-    width: 100%;
+    width: 64px;
     height: auto;
     border-radius: 4px;
   }
 
-  figcaption {
-    padding: 10px 4px 4px;
-  }
-
-  @media (max-width: 759px) {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: fit-content;
+  @screen md {
+    display: block;
+    width: min(100%, 280px);
 
     img {
-      width: 64px;
+      width: 100%;
     }
 
     figcaption {
-      padding: 0;
+      padding: 10px 4px 4px;
     }
   }
 }

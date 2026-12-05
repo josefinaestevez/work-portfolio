@@ -47,7 +47,7 @@ usePageSeo({
   align-items: center;
   gap: clamp(24px, 5vw, 64px);
 
-  @media (min-width: 760px) {
+  @screen md {
     grid-template-columns: 1.15fr 1fr;
   }
 }

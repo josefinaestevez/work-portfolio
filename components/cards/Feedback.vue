@@ -35,7 +35,7 @@ function formatName(author: Author): string {
     <figcaption class="mb-5 flex items-center gap-3">
       <div
         aria-hidden="true"
-        class="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--tint)] font-serif text-[var(--plum)]"
+        class="grid size-11 shrink-0 place-items-center rounded-full bg-tint font-serif text-plum"
       >
         {{ formatInitials(feedback.author) }}
       </div>
@@ -43,7 +43,7 @@ function formatName(author: Author): string {
         <p class="card-title">
           {{ formatName(feedback.author) }}
         </p>
-        <p class="mt-1 text-sm text-[var(--muted)]">
+        <p class="mt-1 text-sm text-muted">
           {{ feedback.author.role }} · {{ feedback.author.company }}
         </p>
         <time v-if="!compact" class="eyebrow" :datetime="feedback.givenAt">
@@ -51,7 +51,7 @@ function formatName(author: Author): string {
         </time>
       </div>
     </figcaption>
-    <blockquote class="whitespace-pre-line text-[var(--muted)]">
+    <blockquote class="whitespace-pre-line text-muted">
       {{ quote }}
     </blockquote>
   </figure>

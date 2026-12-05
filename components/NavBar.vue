@@ -70,16 +70,26 @@ function onLinkClick(path: string) {
 <style scoped lang="scss">
 .site-bar {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  min-height: 76px;
+  gap: 0 12px;
+  min-height: 60px;
+  padding-block: 8px;
   border-bottom: 1px solid var(--line);
 
   nav {
-    display: flex;
-    gap: clamp(12px, 2.5vw, 24px);
+    display: none;
+    flex: 1 0 100%;
+    flex-direction: column;
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
     font-size: 0.88rem;
+
+    &.menu-open {
+      display: flex;
+    }
   }
 
   a {
@@ -88,15 +98,40 @@ function onLinkClick(path: string) {
     min-height: 44px;
   }
 
+  nav a {
+    padding-inline: 8px;
+  }
+
   nav a[aria-current='page'] {
     color: var(--plum);
     text-decoration: underline;
     text-underline-offset: 0.25em;
   }
+
+  @screen md {
+    flex-wrap: nowrap;
+    gap: 12px;
+    min-height: 76px;
+    padding-block: 0;
+
+    nav {
+      display: flex;
+      flex: 0 1 auto;
+      flex-direction: row;
+      gap: clamp(12px, 2.5vw, 24px);
+      margin-top: 0;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    nav a {
+      padding-inline: 0;
+    }
+  }
 }
 
 .menu-toggle {
-  display: none;
+  display: inline-flex;
   justify-content: center;
   align-items: center;
   width: 44px;
@@ -112,45 +147,19 @@ function onLinkClick(path: string) {
     outline: 2px solid var(--plum);
     outline-offset: 3px;
   }
+
+  @screen md {
+    display: none;
+  }
 }
 
 .wordmark {
+  font-size: 0.86rem;
   font-weight: 720;
   letter-spacing: -0.025em;
-}
 
-@media (max-width: 760px) {
-  .site-bar {
-    min-height: 60px;
-    flex-wrap: wrap;
-    gap: 0 12px;
-    padding-block: 8px;
-
-    nav {
-      display: none;
-      flex: 1 0 100%;
-      flex-direction: column;
-      gap: 0;
-      padding-top: 6px;
-      margin-top: 8px;
-      border-top: 1px solid var(--line);
-
-      &.menu-open {
-        display: flex;
-      }
-
-      a {
-        padding-inline: 8px;
-      }
-    }
-  }
-
-  .menu-toggle {
-    display: inline-flex;
-  }
-
-  .wordmark {
-    font-size: 0.86rem;
+  @screen md {
+    font-size: 1rem;
   }
 }
 </style>

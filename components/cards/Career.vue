@@ -36,12 +36,12 @@ defineProps<{
         <p v-if="careerDetails.jobTitle" class="mt-1 font-semibold">
           {{ careerDetails.jobTitle }}
         </p>
-        <p class="mt-1 text-sm text-[var(--muted)]">
+        <p class="mt-1 text-sm text-muted">
           {{ careerDetails.location }}
         </p>
       </div>
     </header>
-    <ul class="my-4 list-disc space-y-2 pl-5 text-[var(--muted)]">
+    <ul class="my-4 list-disc space-y-2 pl-5 text-muted">
       <li v-for="item in careerDetails.jobScope" :key="item">{{ item }}</li>
     </ul>
     <ul class="tech-list" aria-label="Technologies">

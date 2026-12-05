@@ -21,6 +21,8 @@ feedback from colleagues.
   prerendered and served by GitHub Pages.
 - **Base path.** The site lives under `/work-portfolio/`. Paths to files in
   `public/` go through the `usePublicPath()` composable.
+- **Styling tokens.** Colours are CSS variables exposed as Tailwind colours, and
+  layouts are mobile-first on Tailwind's `sm`, `md` and `lg` breakpoints.
 - **Explicit prerender routes.** Link crawling is off because the public links
   include the base path while the build output is relative to it. Routes are
   listed in `nuxt.config.ts`.
@@ -72,7 +74,7 @@ when changes reach `master`.
 
 ```
 pages/        Routes
-components/   Page intro, section components, cards and icons
+components/   Page intro, section components, illustrations, cards and icons
 layouts/      Shared navigation and footer
 composables/  usePublicPath, usePageSeo
 data/         Static content

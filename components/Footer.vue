@@ -44,45 +44,38 @@ import { site } from '~/data/site'
   color: var(--plum-deep);
 }
 
-.footer-content,
-.social-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 16px;
-}
-
 .footer-content {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-}
+  gap: 4px 16px;
 
-.social-links {
-  a {
-    display: inline-flex;
+  @screen md {
+    flex-direction: row;
     align-items: center;
-    min-height: 44px;
   }
 }
 
 .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 2px;
 
   a {
+    display: inline-flex;
     justify-content: center;
+    align-items: center;
     width: 44px;
+    min-height: 44px;
   }
 
   svg {
     width: 19px;
     height: 19px;
     fill: currentColor;
-  }
-}
-
-@media (max-width: 700px) {
-  .footer-content {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 </style>
