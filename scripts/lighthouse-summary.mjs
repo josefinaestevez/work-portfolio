@@ -1,16 +1,25 @@
 // Prints a Markdown table of Lighthouse scores per page from .lighthouse/reports.
-// In GitHub Actions it also writes the table to the job summary.
+// Shows the same aggregate the assertions use (median run) and reads the
+// minimums from lighthouserc.json. In GitHub Actions it also writes the table
+// to the job summary.
 import { appendFileSync, readFileSync } from 'node:fs'
 
-const manifest = JSON.parse(
-  readFileSync('.lighthouse/reports/manifest.json', 'utf8')
-)
-const categories = [
-  ['performance', 'Performance', 85],
-  ['accessibility', 'Accessibility', 95],
-  ['best-practices', 'Best practices', 95],
-  ['seo', 'SEO', 95],
-]
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'))
+
+const { assertions } = readJson('lighthouserc.json').ci.assert
+const manifest = readJson('.lighthouse/reports/manifest.json')
+
+const labels = {
+  performance: 'Performance',
+  accessibility: 'Accessibility',
+  'best-practices': 'Best practices',
+  seo: 'SEO',
+}
+const categories = Object.entries(labels).map(([key, label]) => ({
+  key,
+  label,
+  min: Math.round(assertions[`categories:${key}`][1].minScore * 100),
+}))
 
 const cell = (score, min) => {
   const value = Math.round(score * 100)
@@ -21,14 +30,14 @@ const rows = manifest
   .filter((run) => run.isRepresentativeRun)
   .map((run) => {
     const page = new URL(run.url).pathname.replace('/work-portfolio', '')
-    const scores = categories.map(([key, , min]) => cell(run.summary[key], min))
+    const scores = categories.map(({ key, min }) => cell(run.summary[key], min))
     return `| \`${page}\` | ${scores.join(' | ')} |`
   })
 
 const table = [
   '## Lighthouse scores',
   '',
-  `| Page | ${categories.map(([, label, min]) => `${label} (≥ ${min})`).join(' | ')} |`,
+  `| Page | ${categories.map(({ label, min }) => `${label} (≥ ${min})`).join(' | ')} |`,
   `| --- | ${categories.map(() => '---').join(' | ')} |`,
   ...rows,
   '',

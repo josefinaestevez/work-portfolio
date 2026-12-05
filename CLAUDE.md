@@ -20,7 +20,7 @@ npm run format         # Prettier (write)
 npm run format:check   # Prettier (check, as in CI)
 NUXT_APP_BASE_URL=/work-portfolio/ npm run generate     # same output as the Pages workflow
 NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site   # routes, internal links and assets in .output/public
-npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Chrome)
+npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Node 22.19+ and Chrome)
 ```
 
 - Test: no unit or browser tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL.

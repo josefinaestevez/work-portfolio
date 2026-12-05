@@ -60,7 +60,7 @@ performance 85, accessibility 95, best practices 95, SEO 95
 summary, and the full reports are attached as the `lighthouse-reports`
 artifact.
 
-To run it locally (needs Chrome):
+To run it locally (needs Node 22.19+ and Chrome):
 
 ```bash
 npm run lighthouse
