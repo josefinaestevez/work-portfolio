@@ -123,6 +123,16 @@ const timeline = [
     ],
   },
 ]
+
+useHead({
+  title: 'Web Developer Portfolio | About',
+  meta: [
+    {
+      property: 'og:title',
+      content: 'Web Developer Portfolio | About',
+    },
+  ],
+})
 </script>
 <template>
   <NuxtLayout name="default">

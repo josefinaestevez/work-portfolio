@@ -8,10 +8,6 @@ useHead({
       property: 'og:title',
       content: 'Web Developer Portfolio | Feedback',
     },
-    {
-      property: 'og:site_name',
-      content: 'Web Developer Portfolio | Feedback',
-    },
   ],
 })
 </script>
