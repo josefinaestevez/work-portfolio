@@ -1,4 +1,4 @@
-# Code review: work-portfolio (2026-12-05)
+# Codebase audit: work-portfolio (2026-12-05)
 
 Branch `fix/about-page-title` @ `149d9ae`. Scope: whole project.
 
