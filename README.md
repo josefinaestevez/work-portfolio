@@ -27,7 +27,7 @@ feedback from colleagues.
   include the base path while the build output is relative to it. Routes are
   listed in `nuxt.config.ts`.
 - **Site metadata.** Name, role, email, social links and the default
-  description live in [`data/site.ts`](data/site.ts). Every page sets its
+  description live in [`app/data/site.ts`](app/data/site.ts). Every page sets its
   title and description with `usePageSeo()`.
 - **No `robots.txt`.** Crawlers only read it at the host root, which a project
   site under `/work-portfolio/` doesn't control.
@@ -79,13 +79,14 @@ publishes `.output/public` when changes reach `master` and those checks pass.
 ## Structure
 
 ```
-pages/        Routes
-components/   Page intro, section components, illustrations, cards and icons
-layouts/      Shared navigation and footer
-composables/  usePublicPath, usePageSeo
-data/         Static content
-types/        Shared TypeScript types
-assets/css/   Palette, typography and page styles
+app/          The Nuxt source directory
+  pages/        Routes
+  components/   Page intro, section components, illustrations, cards and icons
+  layouts/      Shared navigation and footer
+  composables/  usePublicPath, usePageSeo
+  data/         Static content
+  types/        Shared TypeScript types
+  assets/css/   Palette, typography and page styles
 public/       Images, CV, sitemap.xml
 e2e/          Playwright browser smoke tests
 ```

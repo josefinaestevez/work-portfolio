@@ -5,7 +5,7 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 ## Stack
 
 - Nuxt 4 (Vue 3), statically generated.
-- Tailwind CSS (`@nuxtjs/tailwindcss`) plus SCSS in `assets/css/`.
+- Tailwind CSS (`@nuxtjs/tailwindcss`) plus SCSS in `app/assets/css/`.
 - Heroicons (`@heroicons/vue`).
 - ESLint 9 (`@nuxt/eslint-config`, flat config in `eslint.config.mjs`) with `eslint-config-prettier`; Prettier runs as its own check.
 - Deployed to GitHub Pages by `.github/workflows/pages.yml` from `master`.
@@ -33,13 +33,14 @@ npm run lighthouse     # builds, then audits every page with Lighthouse CI (need
 ## Structure
 
 ```
-pages/        Routes: index, about, projects, skills, feedback, contact (all prerendered)
-components/   PageIntro and section components; art/, cards/ and icons/ subfolders
-layouts/      default.vue: shared navigation and footer
-composables/  usePublicPath (prefixes asset paths with the Pages base URL), usePageSeo
-data/         Static content (career, feedback, hobbies, projects, skills)
-types/        Shared TypeScript types and the `landing` page meta declaration
-assets/css/   tailwind.scss (palette, typography) and page styles
+app/          The Nuxt source directory (`~` points here): app.vue, error.vue and
+  pages/        Routes: index, about, projects, skills, feedback, contact (all prerendered)
+  components/   PageIntro and section components; art/, cards/ and icons/ subfolders
+  layouts/      default.vue: shared navigation and footer
+  composables/  usePublicPath (prefixes asset paths with the Pages base URL), usePageSeo
+  data/         Static content (career, feedback, hobbies, projects, skills)
+  types/        Shared TypeScript types and the `landing` page meta declaration
+  assets/css/   tailwind.scss (palette, typography) and page styles
 public/       Images, resume PDF, sitemap.xml
 e2e/          Playwright browser smoke tests
 ```
@@ -51,10 +52,10 @@ e2e/          Playwright browser smoke tests
 - Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
 - Styling: utilities for one-off layout, semantic classes (`surface-card`,
   `project-card`) for anything repeated. Shared palette and typography live in
-  `assets/css/tailwind.scss`.
+  `app/assets/css/tailwind.scss`.
 - Colours: use the tokens, as utilities (`text-muted`, `bg-tint`) or
   `var(--muted)` in stylesheets. Add new ones as a variable in
-  `assets/css/tailwind.scss` and a colour in `tailwind.config.mjs`. Colours used
+  `app/assets/css/tailwind.scss` and a colour in `tailwind.config.mjs`. Colours used
   by a single illustration stay in its component. The tokens don't support
   opacity modifiers: `bg-plum/50` generates nothing.
 - Breakpoints: Tailwind's `sm` (640px), `md` (768px, mobile to desktop) and `lg`
@@ -63,10 +64,10 @@ e2e/          Playwright browser smoke tests
 - Images below the fold use `loading="lazy"`. As a guideline, size new image
   files to at most about twice their displayed size (some existing files are
   larger).
-- Content lists live in `data/`, typed from `types/`, without HTML strings or
+- Content lists live in `app/data/`, typed from `app/types/`, without HTML strings or
   `v-html`.
 - Page headers use the `PageIntro` component.
-- Name, role, email, social links and the default description come from `data/site.ts`. Every page sets its title and description with `usePageSeo()`.
+- Name, role, email, social links and the default description come from `app/data/site.ts`. Every page sets its title and description with `usePageSeo()`.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
 - New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off), to `collect.url` in `lighthouserc.json` and to `pages` in `e2e/pages.spec.ts`.
 

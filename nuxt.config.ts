@@ -1,5 +1,5 @@
 import { defineNuxtConfig } from 'nuxt/config'
-import { site } from './data/site'
+import { site } from './app/data/site'
 
 const SITE_URL = (
   process.env.NUXT_PUBLIC_SITE_URL ||
