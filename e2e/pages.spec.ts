@@ -36,6 +36,11 @@ test('an unknown URL shows the not found page', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'Page not found'
   )
+  await expect(page).toHaveTitle(/^Page not found \|/)
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+    'content',
+    'noindex'
+  )
   await expectNoAxeViolations(page)
   expect(uncaught).toEqual([])
 })
