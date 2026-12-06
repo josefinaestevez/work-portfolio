@@ -9,6 +9,7 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 - Heroicons (`@heroicons/vue`).
 - ESLint 9 (`@nuxt/eslint-config`, flat config in `eslint.config.mjs`) with `eslint-config-prettier`; Prettier runs as its own check.
 - Deployed to GitHub Pages by `.github/workflows/pages.yml` from `master`.
+- `overrides` in `package.json` force `tar` 8 and, under `readdir-glob`, `minimatch` 11 to clear audit findings (#32). Remove them once upstream packages require patched versions.
 
 ## Run, test, build
 
