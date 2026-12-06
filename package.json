@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "nuxi dev",
-    "build": "nuxi build",
+    "build": "nuxi generate",
     "generate": "nuxi generate",
     "lint": "eslint .",
     "typecheck": "nuxi typecheck",

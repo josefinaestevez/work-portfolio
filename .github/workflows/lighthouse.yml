@@ -2,6 +2,7 @@ name: Lighthouse
 
 on:
   pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,7 @@ concurrency:
 
 jobs:
   # The job name `lighthouse` is a required status check when the repo is set
-  # up with: scripts/apply-repo-settings.sh OWNER/REPO --checks check,lighthouse
+  # up with: project-template's scripts/apply-repo-settings.sh OWNER/REPO --checks check,lighthouse
   lighthouse:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -24,11 +25,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The `lighthouse` npm script sets BASE_PATH=/work-portfolio/ (the Pages
+      # sub-path; the URLs in lighthouserc.json carry the same prefix).
       - run: npm run lighthouse
-        # The site is served under /work-portfolio/ on GitHub Pages; the URLs in
-        # lighthouserc.json carry the same prefix.
-        env:
-          BASE_PATH: /work-portfolio/
       - uses: actions/upload-artifact@v7
         if: always()
         with:
