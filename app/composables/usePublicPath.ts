@@ -1,6 +1,6 @@
 export function usePublicPath() {
-  const { baseURL } = useRuntimeConfig().app
-  const prefix = baseURL.replace(/\/+$/, '')
+  const { baseURL } = useRuntimeConfig().app;
+  const prefix = baseURL.replace(/\/+$/, "");
 
-  return (path: string) => `${prefix}/${path.replace(/^\/+/, '')}`
+  return (path: string) => `${prefix}/${path.replace(/^\/+/, "")}`;
 }

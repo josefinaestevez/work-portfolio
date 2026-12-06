@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
+import { site } from "~/data/site";
 </script>
 
 <template>
@@ -8,28 +8,13 @@ import { site } from '~/data/site'
       <p>{{ site.name }} · {{ site.location }}</p>
       <NuxtLink class="text-link" to="/contact">Get in touch</NuxtLink>
       <div class="social-links">
-        <a
-          :href="site.links.linkedin"
-          aria-label="LinkedIn"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a :href="site.links.linkedin" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
           <IconsLinkedInIcon />
         </a>
-        <a
-          :href="site.links.github"
-          aria-label="GitHub"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a :href="site.links.github" aria-label="GitHub" target="_blank" rel="noopener noreferrer">
           <IconsGithubIcon />
         </a>
-        <a
-          :href="site.links.instagram"
-          aria-label="Instagram"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <a :href="site.links.instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
           <IconsInstaIcon />
         </a>
       </div>

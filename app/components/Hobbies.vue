@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Hobby } from '~/types'
+import type { Hobby } from "~/types";
 
-const publicPath = usePublicPath()
+const publicPath = usePublicPath();
 
 defineProps<{
-  hobbies: Hobby[]
-}>()
+  hobbies: Hobby[];
+}>();
 </script>
 
 <template>

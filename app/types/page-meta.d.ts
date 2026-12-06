@@ -1,14 +1,14 @@
-declare module '#app' {
+declare module "#app" {
   interface PageMeta {
     /** The home page sets its own top spacing instead of the inner-page padding */
-    landing?: boolean
+    landing?: boolean;
   }
 }
 
-declare module 'vue-router' {
+declare module "vue-router" {
   interface RouteMeta {
-    landing?: boolean
+    landing?: boolean;
   }
 }
 
-export {}
+export {};

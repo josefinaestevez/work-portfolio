@@ -1,10 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  eyebrow: string
-  title: string
-  titleId?: string
-  lead?: string
-}>()
+  eyebrow: string;
+  title: string;
+  titleId?: string;
+  lead?: string;
+}>();
 </script>
 
 <template>

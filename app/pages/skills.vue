@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
-import { SparklesIcon } from '@heroicons/vue/24/outline'
-import { skillGroups } from '~/data/skills'
+import { site } from "~/data/site";
+import { SparklesIcon } from "@heroicons/vue/24/outline";
+import { skillGroups } from "~/data/skills";
 
-const publicPath = usePublicPath()
+const publicPath = usePublicPath();
 
 usePageSeo({
-  title: 'Skills',
+  title: "Skills",
   description: `Technologies and frameworks ${site.name} has used across web, data and AI projects, including TypeScript, React, Vue, Python and the Claude API.`,
-})
+});
 </script>
 <template>
   <section id="skills" aria-labelledby="skills-title">
@@ -21,19 +21,8 @@ usePageSeo({
     <div v-for="group in skillGroups" :key="group.title" class="skill-group">
       <h2 class="eyebrow">{{ group.title }}</h2>
       <ul class="skill-grid">
-        <li
-          v-for="skill in group.skills"
-          :key="skill.name"
-          class="surface-card"
-        >
-          <img
-            v-if="skill.icon"
-            :src="publicPath(skill.icon)"
-            alt=""
-            width="46"
-            height="46"
-            loading="lazy"
-          />
+        <li v-for="skill in group.skills" :key="skill.name" class="surface-card">
+          <img v-if="skill.icon" :src="publicPath(skill.icon)" alt="" width="46" height="46" loading="lazy" />
           <SparklesIcon v-else class="skill-icon" aria-hidden="true" />
           <p>{{ skill.name }}</p>
         </li>
