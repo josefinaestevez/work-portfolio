@@ -4,12 +4,12 @@ Personal portfolio website, published at https://josefinaestevez.github.io/work-
 
 ## Stack
 
-- Nuxt 3 (Vue 3), statically generated.
+- Nuxt 4 (Vue 3), statically generated.
 - Tailwind CSS (`@nuxtjs/tailwindcss`) plus SCSS in `assets/css/`.
 - Heroicons (`@heroicons/vue`).
 - ESLint 9 (`@nuxt/eslint-config`, flat config in `eslint.config.mjs`) with `eslint-config-prettier`; Prettier runs as its own check.
 - Deployed to GitHub Pages by `.github/workflows/pages.yml` from `master`.
-- `overrides` in `package.json` force `tar` 8 and, under `readdir-glob`, `minimatch` 11 to clear audit findings (#32). Remove them once upstream packages require patched versions.
+- `overrides` in `package.json` force `tar` 8 and, under `readdir-glob`, `minimatch` 11 to clear audit findings (#32); Nuxt 4 still pulls in vulnerable versions through `nitropack` and `archiver`. Remove them once upstream packages require patched versions.
 
 ## Run, test, build
 

@@ -25,7 +25,7 @@
     "@playwright/test": "^1.65.2",
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
-    "nuxt": "^3.21.11",
+    "nuxt": "^4.7.1",
     "prettier": "^3.10.2",
     "sass": "^1.108.2",
     "typescript": "^6.0.3",
@@ -42,5 +42,6 @@
     "readdir-glob": {
       "minimatch": "^11.0.10"
     }
-  }
+  },
+  "type": "module"
 }

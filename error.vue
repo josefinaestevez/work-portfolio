@@ -21,7 +21,7 @@ useHead({
 // On a direct load of an unknown URL, the title and meta above are registered
 // but never written to the document. Ask for another head render once mounted.
 const head = injectHead()
-onMounted(() => head.invalidate())
+onMounted(() => head.invalidate?.())
 
 const goHome = () => clearError({ redirect: '/' })
 </script>
