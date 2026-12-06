@@ -1,43 +1,39 @@
-import type { SkillGroup } from '~/types'
+import type { SkillGroup } from "~/types";
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Frontend',
+    title: "Frontend",
     skills: [
-      { name: 'JavaScript', icon: '/skills/javascript.svg' },
-      { name: 'TypeScript', icon: '/skills/typescript.svg' },
-      { name: 'React', icon: '/skills/react.svg' },
-      { name: 'Next.js', icon: '/skills/nextjs.svg' },
-      { name: 'Vue', icon: '/skills/vuejs.svg' },
-      { name: 'NuxtJS', icon: '/skills/nuxtjs.svg' },
-      { name: 'HTML', icon: '/skills/html5.svg' },
-      { name: 'CSS', icon: '/skills/css.png' },
+      { name: "JavaScript", icon: "/skills/javascript.svg" },
+      { name: "TypeScript", icon: "/skills/typescript.svg" },
+      { name: "React", icon: "/skills/react.svg" },
+      { name: "Next.js", icon: "/skills/nextjs.svg" },
+      { name: "Vue", icon: "/skills/vuejs.svg" },
+      { name: "NuxtJS", icon: "/skills/nuxtjs.svg" },
+      { name: "HTML", icon: "/skills/html5.svg" },
+      { name: "CSS", icon: "/skills/css.png" },
     ],
   },
   {
-    title: 'Backend and data',
+    title: "Backend and data",
     skills: [
-      { name: 'NodeJS', icon: '/skills/nodejs.svg' },
-      { name: 'Python', icon: '/skills/python.svg' },
-      { name: 'Django', icon: '/skills/django.svg' },
-      { name: 'PostgreSQL', icon: '/skills/postgresql.svg' },
-      { name: 'MongoDB', icon: '/skills/mongodb.svg' },
+      { name: "NodeJS", icon: "/skills/nodejs.svg" },
+      { name: "Python", icon: "/skills/python.svg" },
+      { name: "Django", icon: "/skills/django.svg" },
+      { name: "PostgreSQL", icon: "/skills/postgresql.svg" },
+      { name: "MongoDB", icon: "/skills/mongodb.svg" },
     ],
   },
   {
-    title: 'AI',
-    skills: [
-      { name: 'Claude API' },
-      { name: 'LLM agents' },
-      { name: 'Agent evaluation' },
-    ],
+    title: "AI",
+    skills: [{ name: "Claude API" }, { name: "LLM agents" }, { name: "Agent evaluation" }],
   },
   {
-    title: 'Tools',
+    title: "Tools",
     skills: [
-      { name: 'Git', icon: '/skills/git.svg' },
-      { name: 'Figma', icon: '/skills/figma.png' },
-      { name: 'Shopify', icon: '/skills/shopify.svg' },
+      { name: "Git", icon: "/skills/git.svg" },
+      { name: "Figma", icon: "/skills/figma.png" },
+      { name: "Shopify", icon: "/skills/shopify.svg" },
     ],
   },
-]
+];

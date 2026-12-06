@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { CareerEntry } from '~/types'
+import type { CareerEntry } from "~/types";
 
-const publicPath = usePublicPath()
+const publicPath = usePublicPath();
 
 defineProps<{
-  careerDetails: CareerEntry
-}>()
+  careerDetails: CareerEntry;
+}>();
 </script>
 
 <template>
@@ -24,13 +24,7 @@ defineProps<{
         <h3 class="card-title mt-2">
           <template v-for="(part, index) in careerDetails.company" :key="index">
             <template v-if="typeof part === 'string'">{{ part }}</template>
-            <a
-              v-else
-              :href="part.url"
-              target="_blank"
-              rel="noopener noreferrer"
-              >{{ part.name }}</a
-            >
+            <a v-else :href="part.url" target="_blank" rel="noopener noreferrer">{{ part.name }}</a>
           </template>
         </h3>
         <p v-if="careerDetails.jobTitle" class="mt-1 font-semibold">

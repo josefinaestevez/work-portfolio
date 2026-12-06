@@ -1,35 +1,35 @@
 <script setup lang="ts">
-import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
-import { site } from '~/data/site'
+import { Bars3Icon, XMarkIcon } from "@heroicons/vue/24/outline";
+import { site } from "~/data/site";
 
-const route = useRoute()
-const menuOpen = ref(false)
-const menuButton = ref<HTMLButtonElement | null>(null)
+const route = useRoute();
+const menuOpen = ref(false);
+const menuButton = ref<HTMLButtonElement | null>(null);
 const links = [
-  { label: 'Home', to: '/' },
-  { label: 'About', to: '/about' },
-  { label: 'Feedback', to: '/feedback' },
-  { label: 'Skills', to: '/skills' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Contact', to: '/contact' },
-]
+  { label: "Home", to: "/" },
+  { label: "About", to: "/about" },
+  { label: "Feedback", to: "/feedback" },
+  { label: "Skills", to: "/skills" },
+  { label: "Projects", to: "/projects" },
+  { label: "Contact", to: "/contact" },
+];
 
 watch(
   () => route.path,
   () => {
-    menuOpen.value = false
+    menuOpen.value = false;
   }
-)
+);
 
 function closeMenu() {
-  if (!menuOpen.value) return
+  if (!menuOpen.value) return;
 
-  menuOpen.value = false
-  menuButton.value?.focus()
+  menuOpen.value = false;
+  menuButton.value?.focus();
 }
 
 function onLinkClick(path: string) {
-  if (route.path.toLowerCase() === path) closeMenu()
+  if (route.path.toLowerCase() === path) closeMenu();
 }
 </script>
 
@@ -50,17 +50,8 @@ function onLinkClick(path: string) {
       <Bars3Icon v-else class="size-5" aria-hidden="true" />
       <span class="sr-only">Menu</span>
     </button>
-    <nav
-      id="main-navigation"
-      aria-label="Main"
-      :class="{ 'menu-open': menuOpen }"
-    >
-      <NuxtLink
-        v-for="link in links"
-        :key="link.to"
-        :to="link.to"
-        @click="onLinkClick(link.to)"
-      >
+    <nav id="main-navigation" aria-label="Main" :class="{ 'menu-open': menuOpen }">
+      <NuxtLink v-for="link in links" :key="link.to" :to="link.to" @click="onLinkClick(link.to)">
         {{ link.label }}
       </NuxtLink>
     </nav>
@@ -102,7 +93,7 @@ function onLinkClick(path: string) {
     padding-inline: 8px;
   }
 
-  nav a[aria-current='page'] {
+  nav a[aria-current="page"] {
     color: var(--plum);
     text-decoration: underline;
     text-underline-offset: 0.25em;

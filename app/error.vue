@@ -1,24 +1,22 @@
 <script setup lang="ts">
-import type { NuxtError } from '#app'
-import { site } from '~/data/site'
+import type { NuxtError } from "#app";
+import { site } from "~/data/site";
 
 // Shown for unknown URLs (GitHub Pages serves the generated 404.html) and unexpected errors.
 const props = defineProps<{
-  error: NuxtError
-}>()
+  error: NuxtError;
+}>();
 
-const notFound = computed(() => props.error.statusCode === 404)
-const heading = computed(() =>
-  notFound.value ? 'Page not found' : 'Something went wrong'
-)
+const notFound = computed(() => props.error.statusCode === 404);
+const heading = computed(() => (notFound.value ? "Page not found" : "Something went wrong"));
 
 useHead({
   title: () => heading.value,
   titleTemplate: `%s | ${site.name}`,
-  meta: [{ name: 'robots', content: 'noindex' }],
-})
+  meta: [{ name: "robots", content: "noindex" }],
+});
 
-const goHome = () => clearError({ redirect: '/' })
+const goHome = () => clearError({ redirect: "/" });
 </script>
 
 <template>
@@ -35,9 +33,7 @@ const goHome = () => clearError({ redirect: '/' })
         "
       />
       <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="button" class="primary-link" @click="goHome">
-          Back to home
-        </button>
+        <button type="button" class="primary-link" @click="goHome">Back to home</button>
         <NuxtLink class="text-link" to="/projects">Projects</NuxtLink>
         <NuxtLink class="text-link" to="/contact">Get in touch</NuxtLink>
       </div>

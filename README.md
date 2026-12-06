@@ -74,7 +74,7 @@ npm run test:e2e                  # serves the output on port 4327
 
 The [Pages workflow](.github/workflows/pages.yml) runs lint, format check,
 type check, generate, the site check and the browser tests on pull requests, and
-publishes `.output/public` when changes reach `master` and those checks pass.
+publishes `.output/public` when changes reach `master` and those checks pass. Its job is called `check`, the name the branch ruleset requires.
 
 ## Structure
 

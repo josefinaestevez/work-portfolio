@@ -3,7 +3,7 @@ name: External links
 # Weekly, not on PRs: other sites being down shouldn't block changes here.
 on:
   schedule:
-    - cron: '0 8 * * 1'
+    - cron: "0 8 * * 1"
   workflow_dispatch:
 
 permissions:

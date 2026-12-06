@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Project } from '~/types'
+import type { Project } from "~/types";
 
-const publicPath = usePublicPath()
+const publicPath = usePublicPath();
 
 defineProps<{
-  projectDetails: Project
-}>()
+  projectDetails: Project;
+}>();
 </script>
 
 <template>

@@ -6,16 +6,16 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: 'var(--paper)',
-        ink: 'var(--ink)',
-        muted: 'var(--muted)',
-        plum: 'var(--plum)',
-        'plum-deep': 'var(--plum-deep)',
-        line: 'var(--line)',
-        surface: 'var(--surface)',
-        tint: 'var(--tint)',
-        night: 'var(--night)',
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        plum: "var(--plum)",
+        "plum-deep": "var(--plum-deep)",
+        line: "var(--line)",
+        surface: "var(--surface)",
+        tint: "var(--tint)",
+        night: "var(--night)",
       },
     },
   },
-}
+};

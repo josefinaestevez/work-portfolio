@@ -1,17 +1,12 @@
 <script setup lang="ts">
-import { site } from '~/data/site'
+import { site } from "~/data/site";
 
-const publicPath = usePublicPath()
+const publicPath = usePublicPath();
 </script>
 
 <template>
   <figure class="surface-card profile">
-    <img
-      :src="publicPath('/profile-pics/profile.jpg')"
-      width="700"
-      height="700"
-      :alt="site.name"
-    />
+    <img :src="publicPath('/profile-pics/profile.jpg')" width="700" height="700" :alt="site.name" />
     <figcaption>
       <p>{{ site.name }}</p>
       <span class="eyebrow">{{ site.role }}</span>

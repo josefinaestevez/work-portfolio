@@ -1,52 +1,52 @@
-import { defineNuxtConfig } from 'nuxt/config'
-import { site } from './app/data/site'
+import { defineNuxtConfig } from "nuxt/config";
+import { site } from "./app/data/site";
 
-const SITE_URL = (
-  process.env.NUXT_PUBLIC_SITE_URL ||
-  'https://josefinaestevez.github.io/work-portfolio'
-).replace(/\/+$/, '')
+const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || "https://josefinaestevez.github.io/work-portfolio").replace(
+  /\/+$/,
+  ""
+);
 
 // https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
 export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: {
-        lang: 'en',
+        lang: "en",
       },
       // Defaults for the served HTML; pages set their own with usePageSeo()
       title: site.name,
       titleTemplate: site.titleTemplate,
       meta: [
         {
-          name: 'viewport',
-          content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+          name: "viewport",
+          content: "width=device-width, initial-scale=1, viewport-fit=cover",
         },
-        { name: 'description', content: site.description },
-        { name: 'format-detection', content: 'telephone=no' },
-        { property: 'author', content: site.name },
+        { name: "description", content: site.description },
+        { name: "format-detection", content: "telephone=no" },
+        { property: "author", content: site.name },
         {
-          name: 'keywords',
+          name: "keywords",
           content: `Web Developer, Front End Developer, Frontend Developer, Software Developer, Software Engineer, Senior Software Engineer, AI Engineer, ${site.name}`,
         },
         // social meta tags
-        { property: 'og:type', content: 'website' },
-        { property: 'og:site_name', content: site.title },
-        { property: 'og:title', content: site.title },
-        { property: 'og:description', content: site.description },
-        { name: 'twitter:card', content: 'summary_large_image' },
+        { property: "og:type", content: "website" },
+        { property: "og:site_name", content: site.title },
+        { property: "og:title", content: site.title },
+        { property: "og:description", content: site.description },
+        { name: "twitter:card", content: "summary_large_image" },
         // sharing thumbmail img
         {
-          property: 'og:image',
+          property: "og:image",
           content: `${SITE_URL}/profile-pics/profile.webp`,
         },
       ],
     },
   },
 
-  modules: ['@nuxtjs/tailwindcss'],
+  modules: ["@nuxtjs/tailwindcss"],
 
   tailwindcss: {
-    cssPath: '~/assets/css/tailwind.scss',
+    cssPath: "~/assets/css/tailwind.scss",
   },
 
   nitro: {
@@ -54,7 +54,7 @@ export default defineNuxtConfig({
       // The public links include the Pages base path, but the artifact is relative to that path.
       crawlLinks: false,
       failOnError: true,
-      routes: ['/', '/about', '/contact', '/feedback', '/projects', '/skills'],
+      routes: ["/", "/about", "/contact", "/feedback", "/projects", "/skills"],
     },
   },
 
@@ -64,5 +64,5 @@ export default defineNuxtConfig({
     },
   },
 
-  compatibilityDate: '2025-04-04',
-})
+  compatibilityDate: "2025-04-04",
+});

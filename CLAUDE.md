@@ -28,7 +28,7 @@ npm run lighthouse     # builds, then audits every page with Lighthouse CI (need
 ```
 
 - Test: no unit tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL. Playwright smoke tests (`e2e/`, desktop and mobile Chromium) run against the same output, served by `scripts/serve-site.mjs`: pages render without console errors or axe violations, the mobile menu works, the CV downloads. Select elements by role and text, not by CSS class or component.
-- CI: `pages.yml` runs lint, `format:check`, `typecheck`, `generate`, `check:site` and `test:e2e` on every PR to `master`, and deploys on push if they pass. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
+- CI: `pages.yml` (job `check`; `check` and `lighthouse` are the required status checks in the `master` ruleset, so renaming a job means re-running `scripts/apply-repo-settings.sh` from project-template) runs lint, `format:check`, `typecheck`, `generate`, `check:site` and `test:e2e` on every PR to `master`, and deploys on push if they pass. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
 
 ## Structure
 
@@ -49,7 +49,7 @@ e2e/          Playwright browser smoke tests
 
 - Vue SFCs: components with logic use `<script setup lang="ts">` with type-based
   `defineProps<{ ... }>()`; presentational ones (the icons) are template-only. PascalCase file names; single-word component names are allowed.
-- Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
+- Prettier: `.prettierrc` is the source of truth. It is a copy of the shared config in `project-template` (`core/.prettierrc`: double quotes, semicolons, trailing commas (es5), 2 spaces, 120 columns, Markdown code blocks left as written); change it there first.
 - Styling: utilities for one-off layout, semantic classes (`surface-card`,
   `project-card`) for anything repeated. Shared palette and typography live in
   `app/assets/css/tailwind.scss`.

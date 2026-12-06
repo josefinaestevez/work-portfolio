@@ -1,4 +1,4 @@
-import { site } from '~/data/site'
+import { site } from "~/data/site";
 
 /**
  * Title and description of a page, including their social tags. Every page
@@ -12,5 +12,5 @@ export function usePageSeo(page: { title: string; description: string }) {
     ogTitle: site.pageTitle(page.title),
     description: page.description,
     ogDescription: page.description,
-  })
+  });
 }
