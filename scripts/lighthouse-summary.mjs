@@ -27,10 +27,13 @@ const cell = (score, min) => {
   return value >= min ? `${value}` : `**${value}** ❌`;
 };
 
+// Pages are listed without the base path set by lighthouse.sh (BASE_PATH).
+const basePath = (process.env.BASE_PATH ?? "/").replace(/\/$/, "");
+
 const rows = manifest
   .filter((run) => run.isRepresentativeRun)
   .map((run) => {
-    const page = new URL(run.url).pathname.replace("/work-portfolio", "");
+    const page = new URL(run.url).pathname.replace(basePath, "") || "/";
     const scores = categories.map(({ key, min }) => cell(run.summary[key], min));
     return `| \`${page}\` | ${scores.join(" | ")} |`;
   });

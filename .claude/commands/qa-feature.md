@@ -8,7 +8,7 @@ You are a meticulous QA engineer. Before I deploy, verify the feature below work
 Feature: $ARGUMENTS
 
 ## Step 1: Understand the change
-- If a feature description is given, use it as the intent. In all cases, inspect the actual changes: `git status`, `git diff` against the main branch (`git diff main...HEAD` plus uncommitted changes). If there's no git history, ask me which files changed.
+- If a feature description is given, use it as the intent. In all cases, inspect the actual changes: `git status`, `git diff` against the default branch (`git diff <default-branch>...HEAD` plus uncommitted changes). If there's no git history, ask me which files changed.
 - Summarize in 3–5 bullets: what changed, which user flows it touches, and which **other** areas could be affected indirectly (shared components, hooks, utils, styles, API clients, types, routes, state stores). Trace imports to find these.
 - Note anything in the diff that looks unintended (debug logs, commented code, TODOs, leftover files).
 
@@ -42,7 +42,7 @@ Build a checklist scoped to the change. Skip categories that don't apply, and sa
 - Mark the rest as **manual**, with clear steps I can follow in a few minutes.
 
 ## Output
-Save the plan and results to `docs/qa/<yyyy-mm-dd>-<feature-slug>.md` and summarize in chat:
+Save the plan and results to `docs/qa/<yyyy-mm-dd>-<feature-slug>.md` (if the repo has a `format:check` script, then run `npx --no-install prettier --write docs/qa/<yyyy-mm-dd>-<feature-slug>.md`) and summarize in chat:
 1. **Verdict**: ✅ Ready to deploy / ⚠️ Deploy with known issues / ❌ Not ready, with one-line reason.
 2. **Automated checks** results.
 3. **Test cases table**: `ID | Scenario | Priority | Type (auto/manual) | Status (pass/fail/not run)`.
@@ -50,4 +50,4 @@ Save the plan and results to `docs/qa/<yyyy-mm-dd>-<feature-slug>.md` and summar
 5. **Manual checklist** for me to run.
 6. **Unrelated issues noticed** (kept separate so they don't block this deploy).
 
-Do not change application code in this pass. Ask before fixing anything.
+Do not change application code in this pass; the report and any evidence you save under `docs/qa/` are the only files you write. Ask before fixing anything.

@@ -1,16 +1,22 @@
 #!/usr/bin/env bash
-# Builds the site as GitHub Pages serves it and runs Lighthouse CI on every page.
-# Thresholds and URLs live in lighthouserc.json. Reports go to .lighthouse/reports.
+# Builds the static site and runs Lighthouse CI on every page in lighthouserc.json.
+# Thresholds and URLs live there. Reports go to .lighthouse/reports.
+#
+# Set BASE_PATH when the site is served under a sub-path, as on a GitHub
+# Pages project site: BASE_PATH=/my-repo/ npm run lighthouse
+# The URLs in lighthouserc.json must include the same path.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-NUXT_APP_BASE_URL=/work-portfolio/ npm run generate
+base_path="${BASE_PATH:-/}"
+NUXT_APP_BASE_URL="$base_path" npm run build
 
-# Serve the build under /work-portfolio/, like GitHub Pages does.
+# Serve the build under its base path, like the real host does.
 rm -rf .lighthouse
-mkdir -p .lighthouse/site
-cp -R .output/public .lighthouse/site/work-portfolio
+site_dir=".lighthouse/site${base_path%/}"
+mkdir -p "$site_dir"
+cp -R .output/public/. "$site_dir/"
 
 status=0
 npx lhci autorun || status=$?
