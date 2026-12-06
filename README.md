@@ -9,7 +9,7 @@ feedback from colleagues.
 
 ## Stack
 
-- [Nuxt 3](https://nuxt.com/) (Vue 3) and TypeScript, statically generated
+- [Nuxt 4](https://nuxt.com/) (Vue 3) and TypeScript, statically generated
 - [Tailwind CSS](https://tailwindcss.com/) and [Sass](https://sass-lang.com/)
 - [Heroicons](https://heroicons.com/)
 - [ESLint](https://eslint.org/) and [Prettier](https://prettier.io/)
