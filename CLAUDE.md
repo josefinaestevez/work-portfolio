@@ -49,7 +49,7 @@ e2e/          Playwright browser smoke tests
 
 - Vue SFCs: components with logic use `<script setup lang="ts">` with type-based
   `defineProps<{ ... }>()`; presentational ones (the icons) are template-only. PascalCase file names; single-word component names are allowed.
-- Prettier: single quotes, no semicolons, trailing commas (es5), 2 spaces, 80 columns.
+- Prettier: the shared config from `project-template` (double quotes, semicolons, trailing commas (es5), 2 spaces, 120 columns).
 - Styling: utilities for one-off layout, semantic classes (`surface-card`,
   `project-card`) for anything repeated. Shared palette and typography live in
   `app/assets/css/tailwind.scss`.

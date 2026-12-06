@@ -11,7 +11,9 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  # The job name `check` is the required status check (project-template's name
+  # for the CI job), set with scripts/apply-repo-settings.sh in project-template.
+  check:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -45,7 +47,7 @@ jobs:
 
   deploy:
     if: github.ref == 'refs/heads/master'
-    needs: build
+    needs: check
     runs-on: ubuntu-latest
     permissions:
       pages: write

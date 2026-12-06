@@ -15,7 +15,8 @@
     "format:check": "prettier --check .",
     "check:site": "node scripts/check-site.mjs",
     "test:e2e": "playwright test",
-    "lighthouse": "./scripts/lighthouse.sh"
+    "lighthouse": "./scripts/lighthouse.sh",
+    "test": "npm run test:e2e"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
