@@ -44,6 +44,7 @@ export const projects: Project[] = [
       'RA GraphQL API',
       'SoundCloud embeds',
     ],
+    urlLink: 'https://josefinaestevez.github.io/jochi-portfolio/',
   },
   {
     title: 'Neptu Goods',
