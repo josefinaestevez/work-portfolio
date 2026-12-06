@@ -44,7 +44,6 @@ export const projects: Project[] = [
       'RA GraphQL API',
       'SoundCloud embeds',
     ],
-    urlLink: 'https://jochimusica.netlify.app/',
   },
   {
     title: 'Neptu Goods',
