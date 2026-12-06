@@ -4,7 +4,7 @@ Date: 2026-12-06. The change points the JOCHI card to `https://josefinaestevez.g
 
 ## Verdict
 
-✅ **Ready to deploy.** The new address loads and all local checks pass. The diff is one URL in `data/projects.ts`; no review findings.
+✅ **Ready to deploy.** The new address loads and all local checks pass. The change in `data/projects.ts` is the URL and one technology tag; no review findings.
 
 ## Results
 
@@ -16,6 +16,6 @@ Date: 2026-12-06. The change points the JOCHI card to `https://josefinaestevez.g
 | T4  | `test:e2e` (20 passed, 4 skipped) and `lighthouse`                       | P0       | auto   | Pass    |
 | T5  | Firefox and Safari                                                       | P2       | manual | Not run |
 
-## To confirm
+## Follow-up
 
-- The card still lists "Netlify Functions" as a technology. The site is now served from GitHub Pages, which does not run them.
+"Netlify Functions" was removed from the card's technologies at the owner's request, since the new site is served from GitHub Pages.

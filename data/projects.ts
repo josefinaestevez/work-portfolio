@@ -40,7 +40,6 @@ export const projects: Project[] = [
       'HTML',
       'CSS',
       'JavaScript',
-      'Netlify Functions',
       'RA GraphQL API',
       'SoundCloud embeds',
     ],
