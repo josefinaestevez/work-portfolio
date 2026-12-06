@@ -1,4 +1,4 @@
-// Colour tokens are CSS variables defined in assets/css/tailwind.scss, so
+// Colour tokens are CSS variables defined in app/assets/css/tailwind.scss, so
 // utilities (`text-muted`) and stylesheets (`var(--muted)`) share one value.
 // Breakpoints are Tailwind's defaults: sm (640px), md (768px), lg (1024px).
 /** @type {Partial<import('tailwindcss').Config>} */
