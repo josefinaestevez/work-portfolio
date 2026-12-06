@@ -40,11 +40,10 @@ export const projects: Project[] = [
       'HTML',
       'CSS',
       'JavaScript',
-      'Netlify Functions',
       'RA GraphQL API',
       'SoundCloud embeds',
     ],
-    urlLink: 'https://jochimusica.netlify.app/',
+    urlLink: 'https://josefinaestevez.github.io/jochi-portfolio/',
   },
   {
     title: 'Neptu Goods',
