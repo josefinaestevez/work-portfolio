@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -26,7 +28,7 @@ jobs:
       # resolve to local files; those are skipped below (file scheme) because
       # check:site already covers them on every PR.
       - run: mkdir -p site && cp -r .output/public site/work-portfolio
-      - uses: lycheeverse/lychee-action@v2
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           # LinkedIn (999) and some sites (403) block bots, so those count as reachable.
           args: >-

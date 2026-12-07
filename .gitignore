@@ -4,7 +4,9 @@ node_modules
 nuxt.d.ts
 .output
 /dist
-.env.local
+# Every env file except the template
+.env*
+!.env.example
 .DS_Store
 
 # Claude Code (local settings only; .claude/commands/ is committed)
