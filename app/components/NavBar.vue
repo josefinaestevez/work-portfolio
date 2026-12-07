@@ -29,7 +29,9 @@ function closeMenu() {
 }
 
 function onLinkClick(path: string) {
-  if (route.path.toLowerCase() === path) closeMenu();
+  // GitHub Pages serves inner pages with a trailing slash ("/about/").
+  const current = route.path.toLowerCase().replace(/(.)\/+$/, "$1");
+  if (current === path) closeMenu();
 }
 </script>
 
