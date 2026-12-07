@@ -19,7 +19,7 @@ export const site = {
   city,
   location,
   email: "josefinaestevez91@gmail.com",
-  /** Title of the home page, and the site name when sharing */
+  /** Title of the home page */
   title: `${name} · ${role}`,
   titleTemplate,
   pageTitle,

@@ -9,7 +9,7 @@ import { site } from "~/data/site";
 export function usePageSeo(page: { title?: string; description: string }) {
   useSeoMeta({
     // The title template in nuxt.config.ts applies to `title` only.
-    title: page.title ?? site.title,
+    title: page.title || site.title,
     ...(page.title ? {} : { titleTemplate: "%s" }),
     ogTitle: page.title ? site.pageTitle(page.title) : site.title,
     description: page.description,
