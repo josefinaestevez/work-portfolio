@@ -16,14 +16,14 @@ if (!existsSync(OUT)) {
 }
 
 // Routes are listed in nuxt.config.ts because link crawling is off.
-const config = readFileSync("nuxt.config.ts", "utf8");
+// Comments go first, so a "]" or a disabled route inside them isn't read.
+const config = readFileSync("nuxt.config.ts", "utf8").replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, "$1");
 const routesMatch = config.match(/routes:\s*\[([^\]]*)\]/);
 if (!routesMatch) {
   console.error("Could not find nitro.prerender.routes in nuxt.config.ts");
   process.exit(1);
 }
-const routesSource = routesMatch[1].replace(/\/\/.*$/gm, "");
-const routes = [...routesSource.matchAll(/(["'])(.*?)\1/g)].map((m) => m[2]);
+const routes = [...routesMatch[1].matchAll(/(["'])(.*?)\1/g)].map((m) => m[2]);
 if (routes.length === 0) {
   console.error("No routes found in nitro.prerender.routes in nuxt.config.ts");
   process.exit(1);
