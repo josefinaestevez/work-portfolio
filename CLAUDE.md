@@ -24,7 +24,7 @@ NUXT_APP_BASE_URL=/work-portfolio/ npm run generate     # same output as the Pag
 NUXT_APP_BASE_URL=/work-portfolio/ npm run check:site   # routes, internal links and assets in .output/public
 npx playwright install chromium   # once, and after upgrading Playwright
 npm run test:e2e       # browser smoke tests on .output/public (generate with the base URL first); serves on port 4327
-npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Node 22.19+ and Chrome)
+npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Node 26+ and Chrome)
 ```
 
 - Test: no unit tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL. Playwright smoke tests (`e2e/`, desktop and mobile Chromium) run against the same output, served by `scripts/serve-site.mjs`: pages render without console errors or axe violations, the mobile menu works, the CV downloads. Select elements by role and text, not by CSS class or component.

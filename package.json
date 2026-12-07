@@ -35,7 +35,7 @@
     "@heroicons/vue": "^2.2.0"
   },
   "engines": {
-    "node": ">=22.19"
+    "node": ">=26"
   },
   "overrides": {
     "tar": "^8.1.3",

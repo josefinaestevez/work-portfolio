@@ -43,7 +43,7 @@ feedback from colleagues.
 
 ## Running locally
 
-Requires Node 22.19 or later.
+Requires Node 26 or later.
 
 ```bash
 npm install
