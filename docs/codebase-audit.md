@@ -114,12 +114,12 @@ Repository settings: secret scanning, push protection, Dependabot security updat
 
 ## 7. Proposed plan
 
-| Batch | Commit                                           | IDs    |
-| ----- | ------------------------------------------------ | ------ |
-| 1     | `fix: check every prerendered route`             | A1     |
-| 2     | `fix: close the mobile menu on the current page` | A2     |
-| 3     | `fix: use one page title format`                 | A3     |
-| 4     | `fix: align skill names`                         | #57    |
-| 5     | `refactor: reuse project data and resize image`  | A4, A5 |
+| Batch | Commit                                           | IDs |
+| ----- | ------------------------------------------------ | --- |
+| 1     | `fix: check every prerendered route`             | A1  |
+| 2     | `fix: close the mobile menu on the current page` | A2  |
+| 3     | `fix: use one page title format`                 | A3  |
+| 4     | `fix: align skill names`                         | #57 |
+| 5     | `perf: resize the Neptu Goods screenshot`        | A5  |
 
 The CV (#15) waits for the new PDF.

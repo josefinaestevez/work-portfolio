@@ -22,7 +22,8 @@ if (!routesMatch) {
   console.error("Could not find nitro.prerender.routes in nuxt.config.ts");
   process.exit(1);
 }
-const routes = [...routesMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+const routesSource = routesMatch[1].replace(/\/\/.*$/gm, "");
+const routes = [...routesSource.matchAll(/(["'])(.*?)\1/g)].map((m) => m[2]);
 if (routes.length === 0) {
   console.error("No routes found in nitro.prerender.routes in nuxt.config.ts");
   process.exit(1);
@@ -33,18 +34,28 @@ for (const route of routes) {
   if (!existsSync(file)) errors.push(`Route ${route}: missing ${file}`);
 }
 
-// public/sitemap.xml is written by hand. Its URLs are absolute, so they are
-// compared relative to the home page's, which is the shortest.
+// public/sitemap.xml is written by hand. It must list the canonical URL of every
+// route, once each.
+const canonicals = routes.flatMap((route) => {
+  const file = join(OUT, route, "index.html");
+  if (!existsSync(file)) return [];
+  const url = readFileSync(file, "utf8").match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  if (!url) errors.push(`Route ${route}: no canonical link`);
+  return url ? [url] : [];
+});
 const sitemapFile = join(OUT, "sitemap.xml");
-const sitemap = existsSync(sitemapFile) ? readFileSync(sitemapFile, "utf8") : "";
-const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
-const home = locs.reduce((shortest, loc) => (loc.length < shortest.length ? loc : shortest), locs[0] ?? "");
-const expected = routes.map((route) => `${home}${route.replace(/^\/|\/$/g, "")}${route === "/" ? "" : "/"}`);
-for (const url of expected) {
-  if (!locs.includes(url)) errors.push(`sitemap.xml: missing ${url || "all routes"}`);
-}
-for (const loc of locs) {
-  if (!expected.includes(loc)) errors.push(`sitemap.xml: ${loc} is not a prerendered route`);
+if (!existsSync(sitemapFile)) {
+  errors.push(`Missing ${sitemapFile}`);
+} else if (canonicals.length === routes.length) {
+  const sitemap = readFileSync(sitemapFile, "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+  for (const url of canonicals) {
+    if (!locs.includes(url)) errors.push(`sitemap.xml: missing ${url}`);
+  }
+  for (const [index, loc] of locs.entries()) {
+    if (!canonicals.includes(loc)) errors.push(`sitemap.xml: ${loc} is not a prerendered route`);
+    else if (locs.indexOf(loc) !== index) errors.push(`sitemap.xml: ${loc} is listed twice`);
+  }
 }
 
 const htmlFiles = (function walk(dir) {
