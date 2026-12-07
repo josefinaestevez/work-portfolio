@@ -28,14 +28,14 @@
     "nuxt": "^4.7.1",
     "prettier": "^3.10.2",
     "sass": "^1.108.2",
-    "typescript": "^6.0.3",
+    "typescript": "~6.0.3",
     "vue-tsc": "^3.4.0"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0"
   },
   "engines": {
-    "node": ">=22.19"
+    "node": ">=26"
   },
   "overrides": {
     "tar": "^8.1.3",
