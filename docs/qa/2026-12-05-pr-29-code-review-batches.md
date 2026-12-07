@@ -94,7 +94,7 @@ B1 was found at `17d9f55` and fixed afterwards. Retested on a new build: forced 
 - **Expected:** "Something went wrong" with the inner-page padding.
 - **Actual:** `main` has no `inner-page` class.
 - **Cause:** `layouts/default.vue:9` reads `$route.meta.landing`, and the route is still `/`.
-- **Fix:** also apply `inner-page` when `useError().value` is set. Same as P2 in the [PR review](../codebase-audit.md).
+- **Fix:** also apply `inner-page` when `useError().value` is set. Same as P2 in the [PR review](https://github.com/josefinaestevez/work-portfolio/blob/ba7c45d/docs/codebase-audit.md).
 
 ## 5. Manual checklist
 
