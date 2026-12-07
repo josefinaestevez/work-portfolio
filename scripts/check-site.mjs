@@ -47,8 +47,10 @@ const sitemapFile = join(OUT, "sitemap.xml");
 if (!existsSync(sitemapFile)) {
   errors.push(`Missing ${sitemapFile}`);
 } else if (canonicals.length === routes.length) {
-  const sitemap = readFileSync(sitemapFile, "utf8").replace(/<!--[\s\S]*?-->/g, "");
-  const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+  const sitemap = readFileSync(sitemapFile, "utf8");
+  // Comments are matched too, so that a <loc> inside one doesn't count.
+  const matches = sitemap.matchAll(/<!--[\s\S]*?-->|<loc>\s*([^<\s]+)\s*<\/loc>/g);
+  const locs = [...matches].flatMap((m) => (m[1] ? [m[1]] : []));
   for (const url of canonicals) {
     if (!locs.includes(url)) errors.push(`sitemap.xml: missing ${url}`);
   }
