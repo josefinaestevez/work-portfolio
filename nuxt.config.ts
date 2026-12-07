@@ -14,7 +14,7 @@ export default defineNuxtConfig({
         lang: "en",
       },
       // Defaults for the served HTML; pages set their own with usePageSeo()
-      title: site.name,
+      title: "Portfolio",
       titleTemplate: site.titleTemplate,
       meta: [
         {
@@ -30,7 +30,7 @@ export default defineNuxtConfig({
         },
         // social meta tags
         { property: "og:type", content: "website" },
-        { property: "og:site_name", content: site.title },
+        { property: "og:site_name", content: site.name },
         { property: "og:title", content: site.title },
         { property: "og:description", content: site.description },
         { name: "twitter:card", content: "summary_large_image" },

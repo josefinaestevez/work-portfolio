@@ -8,7 +8,7 @@ const city = "Barcelona";
 const location = `${city}, Spain`;
 const summary = `Personal Portfolio Website. Hi, I am ${name}. I'm a ${role} based in ${location}, building AI products and product-driven web applications.`;
 /** `%s` is the page title */
-const titleTemplate = "Web Developer Portfolio | %s";
+const titleTemplate = `%s | ${name}`;
 const pageTitle = (page: string) => titleTemplate.replace("%s", page);
 
 export const site = {
@@ -19,8 +19,8 @@ export const site = {
   city,
   location,
   email: "josefinaestevez91@gmail.com",
-  /** Title of the home page, and the site name when sharing */
-  title: pageTitle(name),
+  /** Title of the home page */
+  title: `${name} · ${role}`,
   titleTemplate,
   pageTitle,
   summary,
