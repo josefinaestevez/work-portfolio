@@ -32,7 +32,7 @@ export const timeline: CareerEntry[] = [
       "As part of the Web Growth team, I worked on user acquisition and activation initiatives, with a focus on improving signup flows, running experiments, and managing technical debt across our core frontend applications. The frontend was built using a microservices architecture, allowing for cross-team ownership and independent deployment of features. I collaborated closely with product, design, backend, QA, and data, and was promoted to Level 6 in recognition of my leadership and cross-functional impact.",
       "Promoted from Level 5 to Level 6 at Block within 2 years, through a rigorous company-wide promotion process requiring executive-level technical review. Recognized for driving complex initiatives, shaping engineering practices across teams, and consistently delivering high-quality results with organizational impact.",
     ],
-    techStack: ["NuxtJS", "VueJS", "Express", "Microservices", "MongoDB"],
+    techStack: ["Nuxt", "Vue.js", "Express", "Microservices", "MongoDB"],
   },
   {
     id: "bmat",
@@ -45,7 +45,7 @@ export const timeline: CareerEntry[] = [
       "Led the technical design and development of real-time data applications for the music industry, serving clients like record labels and music publishers.",
       "Optimized system performance to process millions of daily music usage events efficiently.",
     ],
-    techStack: ["Python", "Django", "VueJS", "ClickHouse", "Apache Airflow", "AWS"],
+    techStack: ["Python", "Django", "Vue.js", "ClickHouse", "Apache Airflow", "AWS"],
   },
   {
     id: "devsar",
@@ -57,7 +57,7 @@ export const timeline: CareerEntry[] = [
       "Delivered diverse projects, including Torchweb (a platform for molecular design) and Find Your Trainer (a fitness marketplace).",
       "Worked directly with clients to define requirements and provide tailored solutions.",
     ],
-    techStack: ["Python", "Django", "VueJS", "PostgreSQL", "GraphQL", "Stripe", "Ionic"],
+    techStack: ["Python", "Django", "Vue.js", "PostgreSQL", "GraphQL", "Stripe", "Ionic"],
   },
   {
     id: "idees",
