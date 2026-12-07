@@ -2,26 +2,37 @@ import { expect, test } from "@playwright/test";
 import { collectErrors, expectNoAxeViolations } from "./fixtures";
 
 const pages = [
-  { path: "./", heading: /Josefina\s*Estevez/ },
-  { path: "./about/", heading: /About me/ },
-  { path: "./projects/", heading: /projects/i },
-  { path: "./skills/", heading: /Technologies|Skills/i },
-  { path: "./feedback/", heading: /Feedback/ },
-  { path: "./contact/", heading: /Get in touch/ },
+  { path: "./", title: "Josefina Estevez · Senior Software Engineer", heading: /Josefina\s*Estevez/ },
+  { path: "./about/", title: "About | Josefina Estevez", heading: /About me/ },
+  { path: "./projects/", title: "Personal Projects | Josefina Estevez", heading: /projects/i },
+  { path: "./skills/", title: "Skills | Josefina Estevez", heading: /Technologies|Skills/i },
+  { path: "./feedback/", title: "Feedback | Josefina Estevez", heading: /Feedback/ },
+  { path: "./contact/", title: "Contact | Josefina Estevez", heading: /Get in touch/ },
 ];
 
-for (const { path, heading } of pages) {
+for (const { path, title, heading } of pages) {
   test(`${path} renders without errors or axe violations`, async ({ page }) => {
     const errors = collectErrors(page);
 
     const response = await page.goto(path, { waitUntil: "networkidle" });
 
     expect(response?.status()).toBe(200);
+    await expect(page).toHaveTitle(title);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
     await expectNoAxeViolations(page);
     expect(errors).toEqual([]);
   });
 }
+
+test("titles follow client-side navigation", async ({ page }) => {
+  await page.goto("./", { waitUntil: "networkidle" });
+
+  await page.getByRole("contentinfo").getByRole("link", { name: "Get in touch" }).click();
+  await expect(page).toHaveTitle("Contact | Josefina Estevez");
+
+  await page.getByRole("banner").getByRole("link", { name: "Josefina Estevez" }).click();
+  await expect(page).toHaveTitle("Josefina Estevez · Senior Software Engineer");
+});
 
 test("an unknown URL shows the not found page", async ({ page }) => {
   const uncaught: string[] = [];

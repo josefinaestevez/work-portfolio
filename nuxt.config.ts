@@ -14,7 +14,7 @@ export default defineNuxtConfig({
         lang: "en",
       },
       // Defaults for the served HTML; pages set their own with usePageSeo()
-      title: site.name,
+      title: "Portfolio",
       titleTemplate: site.titleTemplate,
       meta: [
         {

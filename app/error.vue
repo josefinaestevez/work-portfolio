@@ -12,7 +12,7 @@ const heading = computed(() => (notFound.value ? "Page not found" : "Something w
 
 useHead({
   title: () => heading.value,
-  titleTemplate: `%s | ${site.name}`,
+  titleTemplate: site.titleTemplate,
   meta: [{ name: "robots", content: "noindex" }],
 });
 

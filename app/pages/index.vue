@@ -8,7 +8,7 @@ const { siteUrl } = useRuntimeConfig().public;
 const jsonLd = {
   "@context": "https://schema.org/",
   "@type": "WebSite",
-  name: `Software Engineer Portfolio | ${site.name}`,
+  name: site.title,
   author: {
     "@type": "Person",
     "@id": "#josefinaestevez",
@@ -38,7 +38,7 @@ useHead({
     },
   ],
 });
-usePageSeo({ title: site.name, description: site.description });
+usePageSeo({ description: site.description });
 definePageMeta({
   landing: true,
 });
