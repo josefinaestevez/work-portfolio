@@ -64,3 +64,17 @@ test("closes when the current page is chosen", async ({ page }) => {
   await expect(nav).toBeHidden();
   await expect(button).toHaveAttribute("aria-expanded", "false");
 });
+
+test("closes when an inner page loaded directly is chosen again", async ({ page }) => {
+  // The served URL has a trailing slash, unlike the menu link.
+  await page.goto("./about/", { waitUntil: "networkidle" });
+  const button = page.getByRole("button", { name: "Menu" });
+  const nav = page.getByRole("navigation", { name: "Main" });
+
+  await button.click();
+  await nav.getByRole("link", { name: "About" }).click();
+
+  await expect(nav).toBeHidden();
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await expect(button).toBeFocused();
+});
