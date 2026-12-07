@@ -8,7 +8,7 @@ const { siteUrl } = useRuntimeConfig().public;
 const jsonLd = {
   "@context": "https://schema.org/",
   "@type": "WebSite",
-  name: site.title,
+  name: site.name,
   author: {
     "@type": "Person",
     "@id": "#josefinaestevez",
