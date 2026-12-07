@@ -7,7 +7,7 @@ const publicPath = usePublicPath();
 
 usePageSeo({
   title: "Skills",
-  description: `Technologies and frameworks ${site.name} has used across web, data and AI projects, including TypeScript, React, Vue, Python and the Claude API.`,
+  description: `Technologies and frameworks ${site.name} has used across web, data and AI projects, including TypeScript, React, Vue.js, Python and the Claude API.`,
 });
 </script>
 <template>

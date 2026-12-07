@@ -78,6 +78,6 @@ export const timeline: CareerEntry[] = [
     jobScope: [
       "Developed an online system for managing office bookings and delays, with a notification system (SMS, email, and mobile app).",
     ],
-    techStack: ["Smalltalk", "Pharo", "PostgreSQL", "Twilio", "Bootstrap", "JQuery"],
+    techStack: ["Smalltalk", "Pharo", "PostgreSQL", "Twilio", "Bootstrap", "jQuery"],
   },
 ];
