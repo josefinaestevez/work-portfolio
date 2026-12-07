@@ -38,7 +38,7 @@ useHead({
     },
   ],
 });
-usePageSeo({ description: site.description });
+usePageSeo({ title: null, description: site.description });
 definePageMeta({
   landing: true,
 });
