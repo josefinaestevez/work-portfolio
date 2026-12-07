@@ -1,5 +1,6 @@
 // Checks the generated site in .output/public (run after `npm run generate`):
 // - every route in nitro.prerender.routes has an index.html
+// - sitemap.xml lists exactly those routes
 // - every internal link and asset in the HTML resolves, under the base URL
 // Usage: NUXT_APP_BASE_URL=/work-portfolio/ node scripts/check-site.mjs
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -21,11 +22,29 @@ if (!routesMatch) {
   console.error("Could not find nitro.prerender.routes in nuxt.config.ts");
   process.exit(1);
 }
-const routes = [...routesMatch[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+const routes = [...routesMatch[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+if (routes.length === 0) {
+  console.error("No routes found in nitro.prerender.routes in nuxt.config.ts");
+  process.exit(1);
+}
 
 for (const route of routes) {
   const file = join(OUT, route, "index.html");
   if (!existsSync(file)) errors.push(`Route ${route}: missing ${file}`);
+}
+
+// public/sitemap.xml is written by hand. Its URLs are absolute, so they are
+// compared relative to the home page's, which is the shortest.
+const sitemapFile = join(OUT, "sitemap.xml");
+const sitemap = existsSync(sitemapFile) ? readFileSync(sitemapFile, "utf8") : "";
+const locs = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]);
+const home = locs.reduce((shortest, loc) => (loc.length < shortest.length ? loc : shortest), locs[0] ?? "");
+const expected = routes.map((route) => `${home}${route.replace(/^\/|\/$/g, "")}${route === "/" ? "" : "/"}`);
+for (const url of expected) {
+  if (!locs.includes(url)) errors.push(`sitemap.xml: missing ${url || "all routes"}`);
+}
+for (const loc of locs) {
+  if (!expected.includes(loc)) errors.push(`sitemap.xml: ${loc} is not a prerendered route`);
 }
 
 const htmlFiles = (function walk(dir) {

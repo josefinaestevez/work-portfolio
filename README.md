@@ -31,8 +31,9 @@ feedback from colleagues.
   title and description with `usePageSeo()`.
 - **No `robots.txt`.** Crawlers only read it at the host root, which a project
   site under `/work-portfolio/` doesn't control.
-- **Checks on the built site.** `check:site` verifies that every route exists
-  and every internal link and asset resolves under the base path.
+- **Checks on the built site.** `check:site` verifies that every route exists,
+  `sitemap.xml` lists them, and every internal link and asset resolves under the
+  base path.
 - **Browser smoke tests.** Playwright runs against the built site: every page
   renders without console errors or axe violations, the mobile menu works and
   the CV downloads.

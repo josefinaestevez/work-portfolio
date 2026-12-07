@@ -27,7 +27,7 @@ npm run test:e2e       # browser smoke tests on .output/public (generate with th
 npm run lighthouse     # builds, then audits every page with Lighthouse CI (needs Node 26+ and Chrome)
 ```
 
-- Test: no unit tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, and every internal link and asset resolves under the base URL. Playwright smoke tests (`e2e/`, desktop and mobile Chromium) run against the same output, served by `scripts/serve-site.mjs`: pages render without console errors or axe violations, the mobile menu works, the CV downloads. Select elements by role and text, not by CSS class or component.
+- Test: no unit tests. `check:site` (`scripts/check-site.mjs`) checks the generated output: every prerendered route exists, `sitemap.xml` lists exactly those routes, and every internal link and asset resolves under the base URL. Playwright smoke tests (`e2e/`, desktop and mobile Chromium) run against the same output, served by `scripts/serve-site.mjs`: pages render without console errors or axe violations, the mobile menu works, the CV downloads. Select elements by role and text, not by CSS class or component.
 - CI: `pages.yml` (job `check`; `check` and `lighthouse` are the required status checks in the `master` ruleset, so renaming a job means re-running `scripts/apply-repo-settings.sh` from project-template) runs lint, `format:check`, `typecheck`, `generate`, `check:site` and `test:e2e` on every PR to `master`, and deploys on push if they pass. `links.yml` checks external links weekly (lychee), without blocking PRs. `lighthouse.yml` audits every page on each PR and fails below the minimums in `lighthouserc.json` (performance 85, accessibility 95, best practices 95, SEO 95); scores go to the job summary.
 
 ## Structure
@@ -69,7 +69,7 @@ e2e/          Playwright browser smoke tests
 - Page headers use the `PageIntro` component.
 - Name, role, email, social links and the default description come from `app/data/site.ts`. Every page sets its title and description with `usePageSeo()`.
 - Paths to files in `public/` go through `usePublicPath()` so they work under the `/work-portfolio/` base path.
-- New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off), to `collect.url` in `lighthouserc.json` and to `pages` in `e2e/pages.spec.ts`.
+- New pages must be added to `nitro.prerender.routes` in `nuxt.config.ts` (link crawling is off), to `collect.url` in `lighthouserc.json`, to `pages` in `e2e/pages.spec.ts` and to `public/sitemap.xml`.
 
 ## Workflow
 
