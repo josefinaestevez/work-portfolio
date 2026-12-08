@@ -37,7 +37,7 @@ app/          The Nuxt source directory (`~` points here): app.vue, error.vue an
   pages/        Routes: index, about, projects, skills, feedback, contact (all prerendered)
   components/   PageIntro and section components; art/, cards/ and icons/ subfolders
   layouts/      default.vue: shared navigation and footer
-  composables/  usePublicPath (prefixes asset paths with the Pages base URL), usePageSeo
+  composables/  usePublicPath (prefixes asset paths with the Pages base URL), usePageSeo, useSiteUrl
   data/         Static content (career, feedback, hobbies, projects, skills)
   types/        Shared TypeScript types and the `landing` page meta declaration
   assets/css/   tailwind.scss (palette, typography) and page styles

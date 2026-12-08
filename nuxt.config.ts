@@ -1,10 +1,7 @@
 import { defineNuxtConfig } from "nuxt/config";
 import { site } from "./app/data/site";
 
-const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || "https://josefinaestevez.github.io/work-portfolio").replace(
-  /\/+$/,
-  ""
-);
+const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || site.url).replace(/\/+$/, "");
 
 // https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
 export default defineNuxtConfig({
