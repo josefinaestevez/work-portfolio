@@ -105,7 +105,6 @@ function onLinkClick(path: string) {
   @screen md {
     gap: 12px;
     min-height: 76px;
-    padding-block: 0;
 
     nav {
       display: flex;
