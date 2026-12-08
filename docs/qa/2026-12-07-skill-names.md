@@ -48,4 +48,4 @@ None.
 
 ## Unrelated or pre-existing
 
-- Design: cards without a logo use the sparkle icon, so the testing tools look like the AI skills.
+- Design: the testing tools shared the AI skills' sparkle icon; they now show a flask, added after the cases above ran.

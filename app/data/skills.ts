@@ -32,9 +32,9 @@ export const skillGroups: SkillGroup[] = [
     title: "Tools",
     skills: [
       { name: "Git", icon: "/skills/git.svg" },
-      { name: "Jest" },
-      { name: "Vitest" },
-      { name: "Playwright" },
+      { name: "Jest", testing: true },
+      { name: "Vitest", testing: true },
+      { name: "Playwright", testing: true },
       { name: "Figma", icon: "/skills/figma.png" },
       { name: "Shopify", icon: "/skills/shopify.svg" },
     ],
