@@ -14,7 +14,7 @@ feedback from colleagues.
 - **Framework:** [Nuxt 4](https://nuxt.com/) (Vue 3), statically generated
 - **Language:** TypeScript
 - **Styling:** [Tailwind CSS 3](https://tailwindcss.com/) and [Sass](https://sass-lang.com/), [Heroicons](https://heroicons.com/)
-- **Content:** typed files in [`app/data/`](app/data/); no database or CMS
+- **Content:** lists such as projects and career as typed files in [`app/data/`](app/data/); no database or CMS
 - **Hosting:** GitHub Pages, deployed by GitHub Actions
 
 ## Getting started
@@ -29,7 +29,7 @@ npm run dev          # http://localhost:3000
 No environment variables or secrets are needed. Two optional ones affect the
 build: `NUXT_APP_BASE_URL` (the path the site is served from) and
 `NUXT_PUBLIC_SITE_URL` (used for canonical and social links; `public/sitemap.xml`
-is written by hand, so `check:site` fails if the two disagree).
+is written by hand, so `check:site` fails if it doesn't match the canonical URLs).
 
 To reproduce the production build and its checks:
 
@@ -55,10 +55,10 @@ npm run test:e2e                  # serves the output on port 4327
 | `npm run lighthouse`   | Build and audit every page (needs Chrome)             |
 
 On pull requests, the [Pages workflow](.github/workflows/pages.yml) runs lint,
-format check, type check, generate, the site check and the browser tests, and the
-[Lighthouse workflow](.github/workflows/lighthouse.yml) audits every page. Changes
-that reach `master` are published if the Pages checks pass. Its job is called
-`check`, the name the branch ruleset requires. External links are
+format check, type check, generate, the site check and the browser tests (job
+`check`), and the [Lighthouse workflow](.github/workflows/lighthouse.yml) audits
+every page (job `lighthouse`). The branch ruleset requires both. Changes that
+reach `master` are published if the Pages checks pass. External links are
 [checked weekly](.github/workflows/links.yml).
 
 ## Structure
@@ -86,11 +86,12 @@ docs/         Audit and QA reports
 - **Serving under a base path.** The site lives under `/work-portfolio/`, so
   paths to files in `public/` go through `usePublicPath()`. Link crawling is off
   because the public links include the base path while the build output is
-  relative to it; the price is listing routes by hand in `nuxt.config.ts` and in
-  the sitemap, which `check:site` compares. There is no `robots.txt`, since
+  relative to it; the price is listing each page by hand in `nuxt.config.ts`,
+  `public/sitemap.xml`, `lighthouserc.json` and `e2e/pages.spec.ts`.
+  `check:site` compares only the first two. There is no `robots.txt`, since
   crawlers only read it at the host root.
-- **Content as typed data.** Career, projects, skills and feedback are TypeScript
-  files rather than markup or a CMS. The compiler checks their shape and no HTML
+- **Content as typed data.** Career, projects, the Skills page and feedback
+  come from TypeScript files rather than markup or a CMS. The compiler checks their shape and no HTML
   is injected, but every content change is a deploy.
 - **Testing the built site.** There are no unit tests: the logic is small, and
   what can break is the output. `check:site` and Playwright run against the
