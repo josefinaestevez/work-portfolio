@@ -42,6 +42,8 @@ export type Project = {
 export type Skill = {
   name: string;
   icon?: string;
+  /** Without a logo, shows a flask instead of the sparkles */
+  testing?: boolean;
 };
 
 export type SkillGroup = {
