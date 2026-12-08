@@ -82,17 +82,19 @@ docs/         Audit and QA reports
 
 - **Static generation.** The content changes rarely and nothing is per visitor,
   so every route is prerendered and GitHub Pages serves it. The trade-off: no
-  server code or custom response headers, so contact is an email link, not a form.
+  server code or custom response headers. A contact form would need a
+  third-party service, so contact is an email link.
 - **Serving under a base path.** The site lives under `/work-portfolio/`, so
   paths to files in `public/` go through `usePublicPath()`. Link crawling is off
   because the public links include the base path while the build output is
-  relative to it; the price is listing each page by hand in `nuxt.config.ts`,
-  `public/sitemap.xml`, `lighthouserc.json` and `e2e/pages.spec.ts`.
-  `check:site` compares only the first two. There is no `robots.txt`, since
-  crawlers only read it at the host root.
-- **Content as typed data.** Career, projects, the Skills page and feedback
-  come from TypeScript files rather than markup or a CMS. The compiler checks their shape and no HTML
-  is injected, but every content change is a deploy.
+  relative to it; the price is listing routes by hand in `nuxt.config.ts`. A new
+  page also goes in `public/sitemap.xml` (compared with those routes by
+  `check:site`), `lighthouserc.json` and `e2e/pages.spec.ts`. There is no
+  `robots.txt`, since crawlers only read it at the host root.
+- **Content as typed data.** The Projects, Skills, Feedback and career timeline
+  lists come from TypeScript files rather than a CMS; the home highlights and the
+  About text are written in their pages. The compiler checks the shape of the
+  data and no HTML is injected, but every content change is a deploy.
 - **Testing the built site.** There are no unit tests: the logic is small, and
   what can break is the output. `check:site` and Playwright run against the
   generated files under the production base path, with axe on every page. That
