@@ -76,6 +76,7 @@ usePageSeo({
 
 .about-profile {
   grid-area: profile;
+  align-self: start;
 }
 
 .about-copy {
@@ -87,7 +88,7 @@ usePageSeo({
 .about-skills {
   display: grid;
   // Two lists side by side whenever each gets at least 11rem
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
   gap: 8px 24px;
   margin-block: 14px;
 

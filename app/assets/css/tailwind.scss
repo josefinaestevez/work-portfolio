@@ -35,6 +35,8 @@ h3 {
   font:
     400 1rem/1.08 Georgia,
     serif;
+  // Long words break instead of running off the screen at large text sizes
+  overflow-wrap: anywhere;
 }
 
 a:hover {

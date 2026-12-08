@@ -29,18 +29,20 @@ function formatName(author: Author): string {
 }
 </script>
 <template>
-  <figure class="surface-card p-5 sm:p-7">
-    <figcaption class="mb-5 flex items-center gap-3">
+  <figure class="surface-card min-w-0 p-5 sm:p-7">
+    <figcaption class="mb-5 flex flex-wrap items-center gap-3">
       <div
         aria-hidden="true"
         class="grid size-11 shrink-0 place-items-center rounded-full bg-tint font-serif text-plum"
       >
         {{ formatInitials(feedback.author) }}
       </div>
-      <div>
-        <p class="card-title">
+      <!-- The text moves below the initials when large text leaves it too little room -->
+      <div class="min-w-0 flex-1 basis-24 [overflow-wrap:anywhere]">
+        <!-- Home lists these under a section heading, the Feedback page under the page title -->
+        <component :is="compact ? 'h3' : 'h2'" class="card-title">
           {{ formatName(feedback.author) }}
-        </p>
+        </component>
         <p class="mt-1 text-sm text-muted">{{ feedback.author.role }} · {{ feedback.author.company }}</p>
         <time v-if="!compact" class="eyebrow" :datetime="feedback.givenAt">
           {{ formatDate(feedback.givenAt) }}
