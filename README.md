@@ -68,7 +68,7 @@ app/          The Nuxt source directory
   pages/        Routes
   components/   Page intro, section components, illustrations, cards and icons
   layouts/      Shared navigation and footer
-  composables/  usePublicPath, usePageSeo
+  composables/  usePublicPath, usePageSeo, useSiteUrl
   data/         Static content, including name, links and SEO defaults (site.ts)
   types/        Shared TypeScript types
   assets/css/   Palette, typography and page styles

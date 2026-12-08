@@ -4,7 +4,7 @@ import { site } from "~/data/site";
 
 const publicPath = usePublicPath();
 const selectedFeedback = feedback.filter((entry) => entry.excerpt);
-const { siteUrl } = useRuntimeConfig().public;
+const siteUrl = useSiteUrl();
 const jsonLd = {
   "@context": "https://schema.org/",
   "@type": "WebSite",
