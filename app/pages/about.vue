@@ -44,8 +44,8 @@ usePageSeo({
         </div>
 
         <p class="mt-2">
-          Currently looking for opportunities where I can keep combining technical work with cross-functional
-          collaboration — ideally within the music industry, which I’d love to stay connected to.
+          I’m open to new opportunities where I can keep combining technical work with cross-functional collaboration —
+          ideally within the music industry, which I’d love to stay connected to.
         </p>
       </div>
     </div>

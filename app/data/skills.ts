@@ -26,12 +26,19 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "AI",
-    skills: [{ name: "Claude API" }, { name: "LLM agents" }, { name: "Agent evaluation" }],
+    skills: [
+      { name: "Claude API" },
+      { name: "LLM agents" },
+      { name: "Agent evaluation" },
+      { name: "Structured outputs" },
+      { name: "Prompt design" },
+    ],
   },
   {
     title: "Tools",
     skills: [
       { name: "Git", icon: "/skills/git.svg" },
+      { name: "A/B testing" },
       { name: "Jest", testing: true },
       { name: "Vitest", testing: true },
       { name: "Playwright", testing: true },
