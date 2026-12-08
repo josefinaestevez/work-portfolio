@@ -21,7 +21,7 @@ usePageSeo({
         <a class="primary-link" :href="`mailto:${site.email}`">
           <EnvelopeIcon aria-hidden="true" class="size-5" /> Email me
         </a>
-        <a class="text-link" :href="publicPath('/resume/CV_2025.pdf')" download="CV Josefina 2025 - Software Engineer">
+        <a class="text-link" :href="publicPath('/resume/CV_Josefina_Estevez.pdf')" download="CV_Josefina_Estevez.pdf">
           <PaperClipIcon aria-hidden="true" class="size-5" /> Download CV
         </a>
       </div>
