@@ -29,8 +29,11 @@ export const timeline: CareerEntry[] = [
     duration: "May 2022 - December 2024",
     jobScope: [
       "TIDAL is a global music streaming platform owned by Block (formerly Square), a tech company founded by Twitter co-founder Jack Dorsey. TIDAL is known for its high-quality audio and artist-first philosophy.",
-      "As part of the Web Growth team, I worked on user acquisition and activation initiatives, with a focus on improving signup flows, running experiments, and managing technical debt across our core frontend applications. The frontend was built using a microservices architecture, allowing for cross-team ownership and independent deployment of features. I collaborated closely with product, design, backend, QA, and data, and was promoted to Level 6 in recognition of my leadership and cross-functional impact.",
+      "As part of the Web Growth team, I worked on user acquisition and activation initiatives, with a focus on improving signup flows, running experiments, and managing technical debt across our core frontend applications. The frontend was built using a microservices architecture, allowing for cross-team ownership and independent deployment of features. I collaborated closely with product, design, backend, QA, and data.",
       "Promoted from Level 5 to Level 6 at Block within 2 years, through a rigorous company-wide promotion process requiring executive-level technical review. Recognized for driving complex initiatives, shaping engineering practices across teams, and consistently delivering high-quality results with organizational impact.",
+      "Campaigns admin tool migration: technical lead for the end-to-end migration of a critical system blocked by the MongoDB v5 deprecation. Drove the architecture, rebuilt the tool with a new framework, and updated internal services and SDKs.",
+      "Google Sign-In: led the integration through shifting requirements and unclear ownership, resolving consent and age-gating edge cases and improving sign-up completion among Android users.",
+      "SheerID API migration: led the move from API v0.5 to v2.0, planning the work and refactoring legacy flows, which reduced verification errors.",
     ],
     techStack: ["Nuxt", "Vue.js", "Express", "Microservices", "MongoDB"],
   },
@@ -38,6 +41,7 @@ export const timeline: CareerEntry[] = [
     id: "bmat",
     company: [{ name: "BMAT Music Innovators", url: "https://www.bmat.com/" }],
     logo: "/work/bmat.webp",
+    jobTitle: "Tech Lead & Software Engineer",
     location: "Barcelona, Spain",
     duration: "May 2019 - April 2022",
     jobScope: [
@@ -49,8 +53,9 @@ export const timeline: CareerEntry[] = [
   },
   {
     id: "devsar",
-    company: ["DevsAr (Acquired by ", { name: "Ripio", url: "https://www.ripio.com/" }, ")"],
+    company: ["Devsar (Acquired by ", { name: "Ripio", url: "https://www.ripio.com/" }, ")"],
     logo: "/work/devsar.jpeg",
+    jobTitle: "Full Stack Developer",
     location: "La Plata, Argentina",
     duration: "April 2016 - April 2019",
     jobScope: [
@@ -62,8 +67,9 @@ export const timeline: CareerEntry[] = [
   {
     id: "idees",
     company: ["Idees"],
+    jobTitle: "Full Stack Developer",
     location: "La Plata, Argentina",
-    duration: "2015 - 2016",
+    duration: "February 2015 - March 2016",
     jobScope: [
       "Developed multiple projects using the MEAN stack in a small team environment.",
       "Worked closely with designers and clients to deliver custom web solutions, handling both front-end and back-end development.",
