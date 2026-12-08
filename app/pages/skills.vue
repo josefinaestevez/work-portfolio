@@ -40,7 +40,7 @@ usePageSeo({
 .skill-grid {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(124px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(7.75rem, 100%), 1fr));
   gap: 12px;
 
   li {

@@ -19,8 +19,10 @@ body {
   background: var(--paper);
   color: var(--ink);
   font:
-    16px/1.55 system-ui,
+    1rem/1.55 system-ui,
     sans-serif;
+  // Long words break instead of running off the screen at large text sizes
+  overflow-wrap: anywhere;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -35,8 +37,6 @@ h3 {
   font:
     400 1rem/1.08 Georgia,
     serif;
-  // Long words break instead of running off the screen at large text sizes
-  overflow-wrap: anywhere;
 }
 
 a:hover {

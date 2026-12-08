@@ -25,7 +25,7 @@ for (const { path, title, heading } of pages) {
 }
 
 test("pages don't scroll sideways with 200% text", async ({ page }) => {
-  for (const width of [320, 375]) {
+  for (const width of [320, 375, 768]) {
     await page.setViewportSize({ width, height: 800 });
     for (const { path } of pages) {
       await page.goto(path, { waitUntil: "networkidle" });

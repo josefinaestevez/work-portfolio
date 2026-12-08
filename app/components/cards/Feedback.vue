@@ -38,7 +38,7 @@ function formatName(author: Author): string {
         {{ formatInitials(feedback.author) }}
       </div>
       <!-- The text moves below the initials when large text leaves it too little room -->
-      <div class="min-w-0 flex-1 basis-24 [overflow-wrap:anywhere]">
+      <div class="min-w-0 flex-1 basis-24">
         <!-- Home lists these under a section heading, the Feedback page under the page title -->
         <component :is="compact ? 'h3' : 'h2'" class="card-title">
           {{ formatName(feedback.author) }}
