@@ -49,6 +49,24 @@ test("titles follow client-side navigation", async ({ page }) => {
   await expect(page).toHaveTitle("Josefina Estevez · Senior Software Engineer");
 });
 
+test("career details link to the matching entry", async ({ page }) => {
+  await page.goto("./", { waitUntil: "networkidle" });
+
+  await page.getByRole("link", { name: "Career details for TIDAL" }).click();
+
+  await expect(page).toHaveURL(/\/about\/?#tidal$/);
+  await expect(page.getByRole("heading", { name: /TIDAL \(/ })).toBeInViewport();
+});
+
+test("the not found page leads home", async ({ page }) => {
+  await page.goto("./no-such-page/", { waitUntil: "networkidle" });
+
+  await page.getByRole("button", { name: "Back to home" }).click();
+
+  await expect(page).toHaveURL(/\/work-portfolio\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Josefina\s*Estevez/);
+});
+
 test("an unknown URL shows the not found page", async ({ page }) => {
   const uncaught: string[] = [];
   page.on("pageerror", (error) => uncaught.push(error.message));

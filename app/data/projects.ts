@@ -8,6 +8,7 @@ export const projects: Project[] = [
       "A bilingual (EN/ES) tarot app for self-reflection: guided three-card readings, AI-suggested reflection questions, and a personal reading journal with sign-in.",
     techStack: ["Next.js", "React", "TypeScript", "Supabase", "Gemini API", "Tailwind CSS"],
     urlLink: "https://veyra-one.vercel.app/",
+    repoLink: "https://github.com/josefinaestevez/veyra",
   },
   {
     title: "Phase (MVP)",
@@ -16,6 +17,7 @@ export const projects: Project[] = [
       "An astrology reflection app that calculates the planetary transits active in your birth chart today, using real ephemeris calculations and plain-language explanations.",
     techStack: ["Next.js", "React", "TypeScript", "astronomy-engine", "OpenStreetMap geocoding", "Tailwind CSS"],
     urlLink: "https://phase-sandy.vercel.app/",
+    repoLink: "https://github.com/josefinaestevez/phase",
   },
   {
     title: "JOCHI",
@@ -24,6 +26,7 @@ export const projects: Project[] = [
       "Portfolio and booking site for my DJ/producer project: mixes with an embedded SoundCloud player, live event listings pulled from Resident Advisor, photo gallery, and press kit.",
     techStack: ["HTML", "CSS", "JavaScript", "RA GraphQL API", "SoundCloud embeds"],
     urlLink: "https://josefinaestevez.github.io/jochi-portfolio/",
+    repoLink: "https://github.com/josefinaestevez/jochi-portfolio",
   },
   {
     title: "Neptu Goods",
