@@ -18,6 +18,8 @@ export const site = {
   role,
   city,
   location,
+  /** Public URL, unless NUXT_PUBLIC_SITE_URL overrides it */
+  url: "https://josefinaestevez.github.io/work-portfolio",
   email: "josefinaestevez91@gmail.com",
   /** Title of the home page */
   title: `${name} · ${role}`,
