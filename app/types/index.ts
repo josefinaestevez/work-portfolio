@@ -36,6 +36,7 @@ export type Project = {
   description: string;
   techStack: string[];
   urlLink?: string;
+  repoLink?: string;
   instagramLink?: string;
 };
 

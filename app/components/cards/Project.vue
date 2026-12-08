@@ -36,6 +36,16 @@ defineProps<{
           Visit site <span aria-hidden="true">↗</span>
         </a>
         <a
+          v-if="projectDetails.repoLink"
+          class="text-link"
+          :href="projectDetails.repoLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`Code: ${projectDetails.title} repository`"
+        >
+          Code <span aria-hidden="true">↗</span>
+        </a>
+        <a
           v-if="projectDetails.instagramLink"
           class="text-link"
           :href="projectDetails.instagramLink"
