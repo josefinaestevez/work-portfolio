@@ -25,12 +25,17 @@ for (const { path, title, heading } of pages) {
 }
 
 test("pages don't scroll sideways with 200% text", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 800 });
-  for (const { path } of pages) {
-    await page.goto(path, { waitUntil: "networkidle" });
-    await page.addStyleTag({ content: "html { font-size: 200% }" });
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow, path).toBeLessThanOrEqual(0);
+  for (const width of [320, 375]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const { path } of pages) {
+      await page.goto(path, { waitUntil: "networkidle" });
+      await page.addStyleTag({ content: "html { font-size: 200% }" });
+      // Not window.innerWidth, which grows with the content under mobile emulation
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+      );
+      expect(overflow, `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
   }
 });
 
