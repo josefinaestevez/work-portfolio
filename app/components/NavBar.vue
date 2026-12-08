@@ -101,8 +101,8 @@ function onLinkClick(path: string) {
     text-underline-offset: 0.25em;
   }
 
+  // The row still wraps when large text leaves too little room, so links stay whole
   @screen md {
-    flex-wrap: nowrap;
     gap: 12px;
     min-height: 76px;
     padding-block: 0;
@@ -111,6 +111,7 @@ function onLinkClick(path: string) {
       display: flex;
       flex: 0 1 auto;
       flex-direction: row;
+      flex-wrap: wrap;
       gap: clamp(12px, 2.5vw, 24px);
       margin-top: 0;
       padding-top: 0;
