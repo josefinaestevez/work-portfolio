@@ -24,6 +24,16 @@ for (const { path, title, heading } of pages) {
   });
 }
 
+test("pages don't scroll sideways with 200% text", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const { path } of pages) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await page.addStyleTag({ content: "html { font-size: 200% }" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow, path).toBeLessThanOrEqual(0);
+  }
+});
+
 test("titles follow client-side navigation", async ({ page }) => {
   await page.goto("./", { waitUntil: "networkidle" });
 

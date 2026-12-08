@@ -76,6 +76,7 @@ usePageSeo({
 
 .about-profile {
   grid-area: profile;
+  align-self: start;
 }
 
 .about-copy {
