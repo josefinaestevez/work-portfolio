@@ -25,7 +25,7 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     urlLink: "https://mareaastrology.com/",
-    repoLink: "https://github.com/josefinaestevez/phase",
+    repoLink: "https://github.com/josefinaestevez/marea",
   },
   {
     title: "JOCHI",
