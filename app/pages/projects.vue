@@ -4,7 +4,7 @@ import { projects } from "~/data/projects";
 
 usePageSeo({
   title: "Personal Projects",
-  description: `Personal projects by ${site.name} in software, music and more, including Veyra, Phase, JOCHI and Neptu Goods.`,
+  description: `Personal projects by ${site.name} in software, music and more, including Veyra, Marea Astrology, JOCHI and Neptu Goods.`,
 });
 </script>
 <template>

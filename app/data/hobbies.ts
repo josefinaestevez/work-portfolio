@@ -8,7 +8,7 @@ export const hobbies: Hobby[] = [
   },
   {
     title: "Tarot & Astrology",
-    text: "Using tarot and astrology as tools for reflection, and building side projects around them, like Veyra and Phase.",
+    text: "Using tarot and astrology as tools for reflection, and building side projects around them, like Veyra and Marea Astrology.",
     image: "/hobbies/tarot-astrology.webp",
   },
   {

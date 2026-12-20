@@ -11,12 +11,20 @@ export const projects: Project[] = [
     repoLink: "https://github.com/josefinaestevez/veyra",
   },
   {
-    title: "Phase (MVP)",
-    imageUrl: "/projects/phase.webp",
+    title: "Marea Astrology (MVP)",
+    imageUrl: "/projects/marea.webp",
     description:
-      "An astrology reflection app that calculates the planetary transits active in your birth chart today, using real ephemeris calculations and plain-language explanations.",
-    techStack: ["Next.js", "React", "TypeScript", "astronomy-engine", "OpenStreetMap geocoding", "Tailwind CSS"],
-    urlLink: "https://phase-sandy.vercel.app/",
+      "A bilingual (EN/ES) astrology reflection app, formerly Phase: your birth chart, today's transits, your solar return and how two charts meet, from real ephemeris calculations and in plain language.",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Supabase",
+      "astronomy-engine",
+      "Open-Meteo geocoding",
+      "Tailwind CSS",
+    ],
+    urlLink: "https://mareaastrology.com/",
     repoLink: "https://github.com/josefinaestevez/phase",
   },
   {
