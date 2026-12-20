@@ -2,6 +2,8 @@ import { defineNuxtConfig } from "nuxt/config";
 import { site } from "./app/data/site";
 
 const SITE_URL = (process.env.NUXT_PUBLIC_SITE_URL || site.url).replace(/\/+$/, "");
+// app.head isn't prefixed with the base URL; the Pages workflow sets it to /work-portfolio/
+const BASE_PATH = (process.env.NUXT_APP_BASE_URL || "/").replace(/\/+$/, "");
 
 // https://v3.nuxtjs.org/docs/directory-structure/nuxt.config
 export default defineNuxtConfig({
@@ -12,6 +14,12 @@ export default defineNuxtConfig({
       },
       // Defaults for the served HTML; pages set their own with usePageSeo()
       title: "Portfolio",
+      // Here rather than in app.vue so the error page (404.html) gets them too
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: `${BASE_PATH}/favicon.svg` },
+        { rel: "icon", type: "image/png", sizes: "192x192", href: `${BASE_PATH}/favicon-192.png` },
+        { rel: "apple-touch-icon", href: `${BASE_PATH}/apple-touch-icon.png` },
+      ],
       titleTemplate: site.titleTemplate,
       meta: [
         {
