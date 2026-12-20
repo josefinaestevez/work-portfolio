@@ -14,7 +14,7 @@ export const projects: Project[] = [
     title: "Marea Astrology",
     imageUrl: "/projects/marea.webp",
     description:
-      "A bilingual (EN/ES) astrology reflection app, formerly Phase: your birth chart, today's transits, your solar return and how two charts meet, from real ephemeris calculations and in plain language.",
+      "A bilingual (EN/ES) astrology reflection app: your birth chart, today's transits, your solar return and how two charts meet, from real ephemeris calculations and in plain language.",
     techStack: [
       "Next.js",
       "React",
