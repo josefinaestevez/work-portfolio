@@ -21,10 +21,18 @@ export const timeline: CareerEntry[] = [
     techStack: ["TypeScript", "Next.js", "React", "Node.js", "PostgreSQL", "Claude API", "Python"],
   },
   {
+    id: "career-break",
+    company: ["Career break"],
+    location: "Barcelona, Spain",
+    duration: "January 2025 - September 2025",
+    jobScope: ["Music studies and personal development: DJing and music production studies."],
+    techStack: [],
+  },
+  {
     id: "tidal",
     company: [{ name: "TIDAL", url: "https://tidal.com/" }, " (", { name: "Block", url: "https://block.xyz/" }, ")"],
     logo: "/work/block-white.webp",
-    jobTitle: "Senior Software Engineer (L5 → L6)",
+    jobTitle: "Senior Software Engineer",
     location: "Barcelona, Spain (Remote)",
     duration: "May 2022 - December 2024",
     jobScope: [
